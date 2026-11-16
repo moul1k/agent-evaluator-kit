@@ -1,0 +1,45 @@
+{
+  "experiment_type": "exploratory_application_compatibility",
+  "date": "2026-11-16",
+  "application": {"name": "aider-chat", "version": "0.86.2", "python": "3.12.12", "litellm": "1.81.10", "openai": "2.20.0", "source": "https://github.com/Aider-AI/aider"},
+  "model": "gpt-6-luna",
+  "tasks": [
+    {"id": "pagination", "corrected_probes_passed": 24, "probes_planned": 24},
+    {"id": "calendar-overlap", "corrected_probes_passed": 36, "probes_planned": 36},
+    {"id": "currency-rounding", "corrected_probes_passed": 40, "probes_planned": 40}
+  ],
+  "initial_run": {
+    "agent_attempts": 3, "agent_provider_successes": 0, "agent_exit_codes": [0, 0, 0],
+    "source_changes": 0, "provider_failure": {"http_status": 400, "parameter": "max_tokens"},
+    "candidate_records": 9,
+    "deterministic_authored_matches": {"matched": 9, "total": 9},
+    "model_judge_authored_matches": {"matched": 9, "total": 9},
+    "expected_verdict_counts": {"pass": 0, "fail": 6, "insufficient_context": 3},
+    "provider_requests": 12, "reported_input_tokens": 11103, "reported_output_tokens": 1602,
+    "verified_evaluator_observations": 18, "verified_score_bearing_traces": 18
+  },
+  "corrected_run": {
+    "agent_attempts": 3, "agent_provider_successes": 3, "agent_exit_codes": [0, 0, 0],
+    "source_changes": 3, "behavioral_probes_passed": 100, "behavioral_probes_planned": 100,
+    "candidate_records": 9,
+    "deterministic_authored_matches": {"matched": 9, "total": 9},
+    "model_judge_authored_matches": null,
+    "expected_verdict_counts": {"pass": 3, "fail": 3, "insufficient_context": 3},
+    "provider_requests": 3, "reported_input_tokens": 2356, "reported_output_tokens": 190,
+    "verified_evaluator_observations": 9, "verified_score_bearing_traces": 9
+  },
+  "total": {"provider_requests": 15, "successful_provider_requests": 12, "http_400_requests": 3,
+    "reported_input_tokens": 13459, "reported_output_tokens": 1792,
+    "verified_evaluator_observations": 27, "verified_score_bearing_traces": 27,
+    "standard_token_cost_estimate_usd": 0.0022419},
+  "cost_basis": "Reported input tokens * 0.10/1M + output tokens * 0.50/1M; excludes cache/tier/billing adjustments and Langfuse service costs. Rejected requests had no reported token usage. Not a billing statement.",
+  "human_labels_for_new_cases": 0,
+  "limitations": [
+    "Only three independently authored synthetic task groups; repeated variants across the two runs are not independent samples.",
+    "Unmodified public application with constrained editing/command permissions; not a validation of production reliability.",
+    "Restricted expression interpreter probes one-return functions; no arbitrary generated Python or general unit-test suite execution.",
+    "Model judge tested failed and missing-evidence cases only; corrected passes were checked deterministically, not by that model judge.",
+    "Langfuse evidence covers evaluator observations and criterion scores, not full application-internal spans.",
+    "No independent human validity or semantic-quality claim. Existing private human labels remain unchanged."
+  ]
+}

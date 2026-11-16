@@ -4,6 +4,12 @@
 
 Can we identify when an evaluation criterion is wrong, when the judge applies it incorrectly, and when the evidence is insufficient—across different kinds of agents?
 
+## Latest application evidence — 2026-11-16
+
+We integrated the public Aider coding application through its native CLI, using a separate Python environment. Three small repairs passed 100 behavioral probes after fixing model-provider settings. More informative than the pass count: the first configuration left all three files unchanged while returning successful process exits. The evaluators rejected the actual unrepaired artifacts. This demonstrates a concrete gap between operational signals and task evidence.
+
+All 27 evaluator observations/scores were verified in Langfuse; the software suite passes 137 tests. The model judge matched nine initial fail/abstain expectations; the corrected pass cases were checked deterministically. This remains an exploratory three-task study, with no independent human labels for these new cases. The [full report](aider-application-2026-11-16.md) includes a two-reviewer plan and a fresh-task validation proposal.
+
 ## Architecture
 
 Agent artifacts -> source adapter -> validated JSON case + versioned rubric -> deterministic/model/subprocess evaluator -> typed submission + optional Langfuse observation -> authored-contract audit OR independent-human comparison -> review queue and release gate.

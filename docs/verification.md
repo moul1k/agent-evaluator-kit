@@ -1,5 +1,11 @@
 # Verification record — 2026-11-04
 
+## Independent application integration — 2026-11-16
+
+**137 software tests pass**, including native source bridges and SDK integrations. The unmodified Aider 0.86.2 CLI repaired three constrained synthetic functions and passed 100/100 expression probes after provider configuration was corrected. The initial three HTTP 400 failures are retained: Aider exited 0 without changing source, demonstrating why artifact checks are necessary.
+
+The initial deterministic/model judges each matched 9/9 authored expectations; the corrected deterministic-only run matched 9/9. No human labels were created. All 27 evaluator observations and score-bearing traces were verified in Langfuse. Total 15 provider requests; reported 13,459 input and 1,792 output tokens. Package builds now use a public-file allowlist and distributions were inspected for excluded local artifacts. See [results, costs, reproduction and scope limits](aider-application-2026-11-16.md).
+
 ## External SDK interoperability — 2026-11-11
 
 **119 software tests passed** in the isolated interop environment, including pinned original-project engine checks, actual SDK result types, and an offline native smolagents tool loop. Package wheel/source builds succeeded. The existing six human chat annotations remain unchanged.

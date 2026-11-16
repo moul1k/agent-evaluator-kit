@@ -1,0 +1,18 @@
+{
+  "id": "aider-exploratory-review-20261116",
+  "version": "1.0.0",
+  "purpose": "Critique criterion coverage and independently annotate nine source-bound probe-evidence cases from three Aider repair tasks. This is post-run exploratory calibration, not blinded or held-out benchmark validation.",
+  "split": "test",
+  "reviewers": ["reviewer-a", "reviewer-b"],
+  "adjudicators": ["adjudicator-c"],
+  "reviews_per_group": 2,
+  "groups_per_domain": 3,
+  "groups_per_batch": 1,
+  "seed": 42,
+  "domain_by_group": {
+    "aider-pagination": "coding-probes",
+    "aider-calendar-overlap": "coding-probes",
+    "aider-currency-rounding": "coding-probes"
+  },
+  "criteria_by_domain": {"coding-probes": ["repair_checks"]}
+}

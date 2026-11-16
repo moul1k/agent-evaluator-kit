@@ -22,6 +22,12 @@ agent-eval = "agent_eval.cli:app"
 [tool.hatch.build.targets.wheel]
 packages = ["src/agent_eval"]
 
+[tool.hatch.build.targets.sdist]
+# Local experiments can contain credentials, human labels and whole virtualenvs.
+# An explicit allowlist also avoids walking those large directories during builds.
+only-include = ["src/agent_eval", "tests", "scripts", "docs", "examples", "README.md", "pyproject.toml", "requirements-tested.txt", ".github", ".env.example", ".gitignore"]
+exclude = ["**/__pycache__/**", "**/*.pyc"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

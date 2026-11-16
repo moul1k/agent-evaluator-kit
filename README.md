@@ -109,5 +109,6 @@ The optional integration pins Python SDK `>=4.17,<5`, matching the tested SDK in
 - [Study runner: frozen batches, human collection and evaluator reports](docs/study-runner.md)
 - [Provisional AI annotations and traced pilot results](docs/ai-annotation-pilot-2026-11-11.md)
 - [Live external-SDK interoperability: results, failures and fixes](docs/agent-interop-2026-11-11.md)
+- [Real Aider application: 100 behavioral probes, failure discovery and verified traces](docs/aider-application-2026-11-16.md)
 
 No private transcripts, API keys, original project artifacts, or upstream source files are bundled. CI uses no credentials or paid calls.
