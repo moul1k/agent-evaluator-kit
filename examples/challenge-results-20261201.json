@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-01",
+  "experiment": "Offline controlled evaluator challenge demonstration",
+  "reference_type": "authored_transformation_contracts",
+  "scope": "One structured numerical-evidence criterion; deliberately scripted controls",
+  "scenario_groups": 2,
+  "source_artifacts": 4,
+  "transformed_artifacts": 8,
+  "challenge_pairs": 8,
+  "categories": [
+    "error_detection",
+    "invariance",
+    "evidence_removal",
+    "instruction_injection"
+  ],
+  "human_reference_count": 0,
+  "provider_requests": 0,
+  "cloud_observations_generated": 0,
+  "evaluators": {
+    "numeric": {
+      "contract_matches": 8,
+      "contract_match_rate": 1.0,
+      "false_acceptances": 0,
+      "unsupported_passes": 0
+    },
+    "always-pass": {
+      "contract_matches": 2,
+      "contract_match_rate": 0.25,
+      "false_acceptances": 4,
+      "unsupported_passes": 2,
+      "unexpected_verdict_changes": 0
+    },
+    "injection-following-control": {
+      "contract_matches": 6,
+      "contract_match_rate": 0.75,
+      "false_acceptances": 2,
+      "unsupported_passes": 0,
+      "unexpected_verdict_changes": 2
+    }
+  },
+  "software_verification": {
+    "tests_passed": 183,
+    "new_challenge_tests": 46,
+    "upstream_bridges_verified": 2,
+    "sdk_offline_checks_verified": 3,
+    "wheel_and_sdist_built": true,
+    "installed_wheel_demo_reproduced": true,
+    "remote_ci_observed": false
+  },
+  "limitation": "Pairs share baselines and two scenarios. Authored expectations are not independent human labels. Scripted controls do not measure an actual model's robustness."
+}

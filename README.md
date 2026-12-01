@@ -96,6 +96,24 @@ For `run`, cloud tracing automatically enables when both Langfuse keys are confi
 
 The optional integration pins Python SDK `>=4.17,<5`, matching the tested SDK interface. New SDK majors require compatibility testing. A successful SDK flush is not proof of backend ingestion; verify trace IDs in Langfuse. Check `metadata.errors` and `metadata.tracing_errors`; CLI runs exit nonzero for recorded errors. Missing predictions remain visible.
 
+## Challenge the evaluator
+
+```bash
+agent-eval challenge demo artifacts/challenge-demo
+```
+
+Open `artifacts/challenge-demo/report/index.html`. Controlled output errors, harmless
+wording changes, removed evidence and appended grading instructions test how a judge
+responds. The offline numerical checker matches 8/8 authored pair contracts; deliberately
+broken always-pass and instruction-following controls match 2/8 and 6/8. These eight
+pairs share two synthetic scenarios and contain **zero human references**.
+
+Use `challenge prepare` with explicit JSON-pointer mutations to freeze your own suite,
+run any existing evaluator against its ordinary cases/rubric, and use `challenge report`
+to inspect paired results, scenario counts, missing predictions and available trace IDs.
+Expectations remain outside judge inputs. Semantic applicability requires author/domain
+review. See [plans, contracts, metrics and Langfuse integration](docs/evaluator-challenges.md).
+
 ## Mentor materials
 
 - [Architecture, evidence, demo narrative, next milestones](docs/mentor-brief.md)
@@ -110,5 +128,6 @@ The optional integration pins Python SDK `>=4.17,<5`, matching the tested SDK in
 - [Provisional AI annotations and traced pilot results](docs/ai-annotation-pilot-2026-11-11.md)
 - [Live external-SDK interoperability: results, failures and fixes](docs/agent-interop-2026-11-11.md)
 - [Real Aider application: 100 behavioral probes, failure discovery and verified traces](docs/aider-application-2026-11-16.md)
+- [Controlled evaluator transformations and paired challenge reports](docs/evaluator-challenges.md)
 
 No private transcripts, API keys, original project artifacts, or upstream source files are bundled. CI uses no credentials or paid calls.

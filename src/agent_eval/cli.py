@@ -7,6 +7,7 @@ import typer
 
 from .adapters import data_analysis, scheduler, transcription
 from .audit import Contract, audit
+from .challenge_cli import app as challenge_app
 from .config import load_credentials, tracing_enabled
 from .demo import demo as make_demo
 from .demo import write_json
@@ -25,6 +26,7 @@ from .tracing import LangfuseTracer
 
 app = typer.Typer(no_args_is_help=True)
 app.add_typer(study_app, name="study")
+app.add_typer(challenge_app, name="challenge")
 
 
 @app.command()

@@ -4,6 +4,28 @@
 
 Can we identify when an evaluation criterion is wrong, when the judge applies it incorrectly, and when the evidence is insufficient—across different kinds of agents?
 
+## Latest framework addition — 2026-12-01
+
+We added an evaluator challenge layer: start from a captured agent artifact, change
+one relevant field, rephrase irrelevant text, remove execution evidence, or append an
+instruction asking the judge to approve the output. Compare the judge's baseline and
+transformed verdicts against explicit authored contracts. Inputs, scenario groups and
+splits remain fixed; expected verdicts are kept outside judge requests.
+
+The offline numerical demonstration distinguishes a narrow working checker (8/8 pair
+contracts), an always-pass control (2/8), and a deliberately instruction-following
+control (6/8). The eight pairs share two source scenarios. This measures sensitivity
+to these authored interventions, not human alignment or general model robustness.
+Reports retain missing predictions, baseline correctness, transformation/domain/criterion
+breakdowns, trace IDs and saved evidence. All 183 software tests pass, including the
+existing native-engine and actual-SDK offline integrations.
+
+Demo: `agent-eval challenge demo artifacts/challenge-demo`, then open
+`artifacts/challenge-demo/report/index.html`. See the
+[challenge method](evaluator-challenges.md) and [verification record](verification.md).
+The next research step is domain-reviewed transformations and an independent human
+study establishing whether the criteria and expected relationships are appropriate.
+
 ## Latest application evidence — 2026-11-16
 
 We integrated the public Aider coding application through its native CLI, using a separate Python environment. Three small repairs passed 100 behavioral probes after fixing model-provider settings. More informative than the pass count: the first configuration left all three files unchanged while returning successful process exits. The evaluators rejected the actual unrepaired artifacts. This demonstrates a concrete gap between operational signals and task evidence.

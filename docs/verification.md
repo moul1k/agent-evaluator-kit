@@ -1,4 +1,50 @@
-# Verification record — 2026-11-04
+# Verification record
+
+## Controlled evaluator challenges — 2026-12-01
+
+**183 software tests pass**, including 46 new challenge checks, both pinned upstream
+grading-engine bridges, and all three optional actual-SDK offline checks. Ruff passes;
+the five new Python files also pass the formatter check. These are software checks,
+not 183 independent agent tasks or measurements of judge accuracy.
+
+The new `agent-eval challenge` commands prepare frozen transformations, export the
+plan schema, run an API-free demonstration and report paired evaluator behavior.
+Coverage includes exact applicability preconditions, protected inputs/evidence,
+JSON-pointer arrays/escaping, schema validation, group/split preservation, tamper
+detection/replay, provenance rejection, missing predictions, conditional denominators,
+trace metadata, HTML escaping, and reproduction from saved snapshots. An existing
+scheduling plugin also rejects a controlled shared-attendee overlap.
+
+The two-scenario numerical demonstration has four baseline artifacts, eight variants
+and eight pair contracts. Numerical checking matches **8/8**, always-pass **2/8**, and
+the scripted instruction-following control **6/8**. The latter exposes two injected
+false acceptances. These are authored transformation contracts, **zero human
+references**, and no finding about any actual model's prompt-injection resistance.
+See [method and usage](evaluator-challenges.md) and the
+[aggregate result snapshot](../examples/challenge-results-20261201.json).
+
+Wheel and source distributions built successfully. Their contents were checked for
+the new modules/documentation/tests and excluded local artifacts/environments. The
+wheel was installed into a separate local target with no dependency downloads; an
+isolated Python invocation imported that installed copy and reproduced 8/8, 2/8 and
+6/8. Dependencies came from the existing environment, so this is not a fresh-machine
+dependency-resolution test.
+
+No credentials were loaded, model calls made, human labels created, or Langfuse
+observations uploaded. Normal judge runs retain the existing Langfuse support; the new
+report joins available trace IDs and preserves usage/errors/timings. Tests use an
+offline tracer double. The local final demonstration is under ignored
+`artifacts/challenge-demo-final-20261201`; its report is `report/index.html`.
+The all-checks JUnit record is
+`artifacts/challenges-verification-20261201-all.xml`.
+
+The first expanded run could not verify the two upstream Git commits because the
+Windows execution identity differed from the checkout owner. The rerun used
+process-scoped trust for those two exact local paths, kept the pinned-commit checks,
+and passed all 183 tests. No global Git trust setting or upstream code was changed.
+CI now includes the offline challenge demo; a remote CI pass for these changes has
+not been observed. Structured rubric-issue lifecycle tracking and a combined
+release-readiness command remain future work, as does independent human validation.
 
 ## Independent application integration — 2026-11-16
 
