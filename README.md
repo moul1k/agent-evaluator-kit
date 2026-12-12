@@ -4,6 +4,8 @@ A standalone, agent-neutral toolkit for **evaluating agents and auditing the jud
 
 Extracted from the transcription evaluation project; integrates format adapters and design patterns identified in Aayush's data-analysis evaluator and Srihari's scheduler evaluation work. See [source attribution](docs/sources.md) for exact commits and reuse boundaries.
 
+**Additional integration:** [Aayush's Data Analysis Agent](data-analysis-agent-integration/) · [Integration documentation](data-analysis-agent-integration/INTEGRATION.md)
+
 ## Quick start (no API key or model spend)
 
 ```bash
