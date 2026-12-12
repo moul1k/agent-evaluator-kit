@@ -73,6 +73,7 @@ submission = run(
 Implement `evaluate(case, criterion) -> Judgment` to add a Python plugin. Supply a complete, nonsecret configuration fingerprint when comparing repeat runs.
 
 ## Additional Integration: Data Analysis Agent (Aayush Bharadwaj)
+**Additional integration:** [Aayush's Data Analysis Agent showcase](data-analysis-agent-integration/) · [Integration documentation](data-analysis-agent-integration/INTEGRATION.md)
 
 A complementary data-analysis agent demonstrating natural-language analysis of CSV datasets, evidence-backed answers, structured execution traces, and evaluation of analytical reliability.
 
