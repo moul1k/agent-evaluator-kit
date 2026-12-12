@@ -72,6 +72,94 @@ submission = run(
 
 Implement `evaluate(case, criterion) -> Judgment` to add a Python plugin. Supply a complete, nonsecret configuration fingerprint when comparing repeat runs.
 
+## Additional Integration: Data Analysis Agent (Aayush Bharadwaj)
+
+A complementary data-analysis agent demonstrating natural-language analysis of CSV datasets, evidence-backed answers, structured execution traces, and evaluation of analytical reliability.
+
+This integration is maintained as a self-contained contribution and showcase within this repository.
+
+### Overview
+
+The Data Analysis Agent accepts a CSV dataset and a natural-language question, performs the requested analysis, and returns a natural-language answer supported by numerical evidence.
+
+Its workflow includes:
+
+- Dataset inspection and profiling.
+- Natural-language question interpretation.
+- Analytical planning and reasoning.
+- Python code generation.
+- Static code validation and restricted execution.
+- Numerical evidence extraction.
+- Evidence-backed response generation.
+- Structured JSON execution traces.
+
+### Evaluation Dimensions
+
+The agent's analytical outputs are evaluated across five dimensions:
+
+| Dimension | Purpose |
+|---|---|
+| Numerical correctness | Verifies reported numerical results |
+| Data grounding | Checks whether claims are supported by the dataset |
+| Method correctness | Evaluates the appropriateness of the analytical approach |
+| Completeness | Checks whether the response addresses the question |
+| Hallucination-free responses | Identifies unsupported claims |
+
+### Evidence and Traceability
+
+The implementation includes:
+
+- Structured JSON execution traces.
+- Dataset provenance and SHA-256 manifests.
+- Dataset file-size metadata.
+- Structured claims with JSON Pointer evidence references.
+- Version-aware trace evaluation and legacy trace compatibility.
+- Static AST inspection of generated analytical code.
+- Limited independent recomputation of supported operations, including means, rankings, counts, comparisons, correlations, and IQR-based outlier checks.
+
+These capabilities make it possible to inspect how an analytical answer was produced and whether its claims are supported by available evidence.
+
+The execution restrictions are not a hardened security sandbox.
+
+### Evaluation and Benchmarking
+
+The project includes a deterministic benchmark covering eight cases and forty dimension comparisons.
+
+Previously reported results:
+
+| Measurement | Result |
+|---|---:|
+| Dimension accuracy | 100% |
+| True positives | 11 |
+| False positives | 0 |
+| True negatives | 29 |
+| False negatives | 0 |
+| Case-level agreement | 4/8 (50%) |
+| Expected-range agreement | 37/40 |
+
+These results describe a constructed benchmark and its evaluation policy. They are not independent human-validated accuracy measurements or evidence of general performance.
+
+### Interactive Showcase
+
+The contribution includes a self-contained browser-based showcase with bundled demonstration data.
+
+- **Showcase:** [`data-analysis-agent-integration/`](data-analysis-agent-integration/)
+- **Entry point:** [`index.html`](data-analysis-agent-integration/index.html)
+- **Integration guide:** [`INTEGRATION.md`](data-analysis-agent-integration/INTEGRATION.md)
+- **Demo data:** [`data/demo-data.json`](data-analysis-agent-integration/data/demo-data.json)
+
+The showcase presents the agent's workflow, analytical evidence, and evaluation concepts. It is a static frontend demonstration and does not execute the Python backend or arbitrary CSV questions.
+
+### Relationship to Agent Evaluator Kit
+
+This integration provides a concrete example of applying agent evaluation and evidence inspection to a data-analysis workflow.
+
+It complements the toolkit's agent-neutral architecture without replacing its native evaluation engine, plugins, adapters, or existing functionality.
+
+The implementation and showcase remain separately identifiable under `data-analysis-agent-integration/`.
+
+For implementation details and integration boundaries, see [`INTEGRATION.md`](data-analysis-agent-integration/INTEGRATION.md).
+
 ## Human review and judge auditing
 
 Open `review.html` locally. Two reviewers independently export annotations; they do not see model verdicts or reference labels. Preserve critiques about missing or misleading rubric questions. There is no server, login, automatic saving, or identity verification; the study organizer enforces reviewer independence.
