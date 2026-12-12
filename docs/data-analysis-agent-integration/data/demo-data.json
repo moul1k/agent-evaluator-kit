@@ -1,0 +1,3864 @@
+{
+  "bundle_schema_version": "1.1",
+  "generator": "scripts/build_site_data.py",
+  "evaluation_mode": "deterministic",
+  "dataset": {
+    "columns": [
+      "model",
+      "task",
+      "accuracy",
+      "latency_ms",
+      "cost_per_1k"
+    ],
+    "filename": "sample_eval_results.csv",
+    "format": "csv",
+    "row_count": 18,
+    "schema": {
+      "categorical_values": {
+        "model": [
+          "claude-3-haiku",
+          "gpt-4o-mini",
+          "llama-3-8b"
+        ],
+        "task": [
+          "classification",
+          "qa",
+          "summarization"
+        ]
+      },
+      "columns": [
+        "model",
+        "task",
+        "accuracy",
+        "latency_ms",
+        "cost_per_1k"
+      ],
+      "dtypes": {
+        "accuracy": "float64",
+        "cost_per_1k": "float64",
+        "latency_ms": "int64",
+        "model": "str",
+        "task": "str"
+      },
+      "n_cols": 5,
+      "n_rows": 18,
+      "null_counts": {
+        "accuracy": 0,
+        "cost_per_1k": 0,
+        "latency_ms": 0,
+        "model": 0,
+        "task": 0
+      },
+      "numeric_summary": {
+        "accuracy": {
+          "count": 18,
+          "max": 0.9,
+          "mean": 0.793888888888889,
+          "min": 0.68
+        },
+        "cost_per_1k": {
+          "count": 18,
+          "max": 0.25,
+          "mean": 0.15,
+          "min": 0.05
+        },
+        "latency_ms": {
+          "count": 18,
+          "max": 510,
+          "mean": 337.5,
+          "min": 175
+        }
+      }
+    },
+    "sha256": "6e55fd68339f3f9bc1428f320ca8b340169b4bc4927a55a24c750de3cbac50ca",
+    "size_bytes": 715
+  },
+  "demo_examples": [
+    {
+      "description": "Fresh offline agent run on the bundled CSV; the top model and full ranking come from the executed pandas result.",
+      "evaluation": {
+        "calculation_verification": {
+          "issues": [],
+          "operation": "rank",
+          "recomputed_result": {
+            "claude-3-haiku": 0.805,
+            "gpt-4o-mini": 0.8367,
+            "llama-3-8b": 0.74
+          },
+          "status": "verified"
+        },
+        "dataset_verification": {
+          "issues": [],
+          "sha256": "6e55fd68339f3f9bc1428f320ca8b340169b4bc4927a55a24c750de3cbac50ca",
+          "size_bytes": 715,
+          "status": "verified"
+        },
+        "detail": {
+          "completeness": {
+            "explanation": "Answer names the winner 'gpt-4o-mini'.",
+            "issues": [],
+            "score": 1,
+            "source": "deterministic"
+          },
+          "data_grounding": {
+            "explanation": "All code and structured claim references are grounded.",
+            "issues": [],
+            "score": 1,
+            "source": "deterministic"
+          },
+          "hallucination_free": {
+            "explanation": "No unsupported claims were detected in the checked evidence.",
+            "issues": [],
+            "score": 1,
+            "source": "deterministic"
+          },
+          "method_correctness": {
+            "explanation": "Generated-code operation 'rank' and plan fit the question.",
+            "issues": [],
+            "score": 1,
+            "source": "deterministic"
+          },
+          "numerical_correctness": {
+            "explanation": "All 4 answer number(s) and 3 evidence number(s) match the checked result and claim links.",
+            "issues": [],
+            "score": 1,
+            "source": "deterministic"
+          }
+        },
+        "evaluation_status": "evaluated_verified_dataset",
+        "evidence_support": {
+          "claims": [
+            {
+              "basis": "execution_result_linkage",
+              "claim_id": "c1",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            {
+              "basis": "execution_result_linkage",
+              "claim_id": "c2",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            {
+              "basis": "execution_result_linkage",
+              "claim_id": "c3",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            {
+              "basis": "execution_result_linkage",
+              "claim_id": "c4",
+              "reason": "The claimed winner is best among its explicitly referenced group values.",
+              "status": "directly_supported"
+            }
+          ],
+          "counts": {
+            "directly_supported": 4,
+            "partially_supported": 0,
+            "unsupported": 0,
+            "unverifiable": 0
+          },
+          "issues": [],
+          "status": "assessed"
+        },
+        "explanation": "overall 1.0 (PASS); numerical_correctness=1.0, data_grounding=1.0, method_correctness=1.0, completeness=1.0, hallucination_free=1.0",
+        "explanations": {
+          "completeness": "Answer names the winner 'gpt-4o-mini'.",
+          "data_grounding": "All code and structured claim references are grounded.",
+          "hallucination_free": "No unsupported claims were detected in the checked evidence.",
+          "method_correctness": "Generated-code operation 'rank' and plan fit the question.",
+          "numerical_correctness": "All 4 answer number(s) and 3 evidence number(s) match the checked result and claim links."
+        },
+        "issues": [],
+        "llm_judge_used": false,
+        "overall_score": 1,
+        "pass": true,
+        "pass_decision": {
+          "explanation": "PASS because overall_score >= 0.7, numerical_correctness >= 0.5, and hallucination_free >= 0.5.",
+          "failed_gates": [],
+          "gates": {
+            "hallucination_free": {
+              "observed": 1,
+              "passed": true,
+              "threshold": 0.5
+            },
+            "numerical_correctness": {
+              "observed": 1,
+              "passed": true,
+              "threshold": 0.5
+            },
+            "overall_score": {
+              "observed": 1,
+              "passed": true,
+              "threshold": 0.7
+            }
+          },
+          "status": "pass"
+        },
+        "question": "Which model has the highest average accuracy?",
+        "scores": {
+          "completeness": 1,
+          "data_grounding": 1,
+          "hallucination_free": 1,
+          "method_correctness": 1,
+          "numerical_correctness": 1
+        },
+        "trace_id": "correct-highest-accuracy",
+        "trace_validation": {
+          "issues": [],
+          "schema_version": "2.0",
+          "status": "valid"
+        }
+      },
+      "id": "correct-highest-accuracy",
+      "mutation": {
+        "base_demo_id": null,
+        "description": "Fresh offline output from DataAnalysisAgent; no mutation applied.",
+        "type": "none"
+      },
+      "question": "Which model has the highest average accuracy?",
+      "source_type": "generated",
+      "title": "Correct model ranking",
+      "trace": {
+        "analysis_plan": {
+          "analysis_type": "top_1",
+          "direction": "top",
+          "group_col": "model",
+          "intent": "rank",
+          "metric_col": "accuracy",
+          "reasoning": "Relevant columns: model, accuracy. The question asks for a ranking (highest average accuracy per model), so I will compute group means and sort.",
+          "relevant_columns": [
+            "model",
+            "accuracy"
+          ],
+          "steps": [
+            "group_mean(model, accuracy)",
+            "rank_descending"
+          ]
+        },
+        "answer": "gpt-4o-mini has the highest average accuracy by model (0.8367). Full ranking: gpt-4o-mini: 0.8367; claude-3-haiku: 0.805; llama-3-8b: 0.74",
+        "claims": [
+          {
+            "claim_id": "c1",
+            "claim_type": "metric_value",
+            "entity": {
+              "column": "model",
+              "value": "gpt-4o-mini"
+            },
+            "evidence_refs": [
+              "/gpt-4o-mini"
+            ],
+            "metric": "accuracy",
+            "operation": {
+              "group_by": [
+                "model"
+              ],
+              "input_column": "accuracy",
+              "name": "mean"
+            },
+            "support_assessment": {
+              "basis": "execution_result_linkage",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            "unit": null,
+            "value": 0.8367
+          },
+          {
+            "claim_id": "c2",
+            "claim_type": "metric_value",
+            "entity": {
+              "column": "model",
+              "value": "claude-3-haiku"
+            },
+            "evidence_refs": [
+              "/claude-3-haiku"
+            ],
+            "metric": "accuracy",
+            "operation": {
+              "group_by": [
+                "model"
+              ],
+              "input_column": "accuracy",
+              "name": "mean"
+            },
+            "support_assessment": {
+              "basis": "execution_result_linkage",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            "unit": null,
+            "value": 0.805
+          },
+          {
+            "claim_id": "c3",
+            "claim_type": "metric_value",
+            "entity": {
+              "column": "model",
+              "value": "llama-3-8b"
+            },
+            "evidence_refs": [
+              "/llama-3-8b"
+            ],
+            "metric": "accuracy",
+            "operation": {
+              "group_by": [
+                "model"
+              ],
+              "input_column": "accuracy",
+              "name": "mean"
+            },
+            "support_assessment": {
+              "basis": "execution_result_linkage",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            "unit": null,
+            "value": 0.74
+          },
+          {
+            "claim_id": "c4",
+            "claim_type": "rank",
+            "direction": "descending",
+            "entity": {
+              "column": "model",
+              "value": "gpt-4o-mini"
+            },
+            "evidence_refs": [
+              "/gpt-4o-mini",
+              "/claude-3-haiku",
+              "/llama-3-8b"
+            ],
+            "metric": "accuracy",
+            "operation": {
+              "direction": "descending",
+              "input_operation": "mean",
+              "name": "rank"
+            },
+            "rank": 1,
+            "support_assessment": {
+              "basis": "execution_result_linkage",
+              "reason": "The claimed winner is best among its explicitly referenced group values.",
+              "status": "directly_supported"
+            },
+            "unit": null,
+            "value": "gpt-4o-mini"
+          }
+        ],
+        "code_used": "result = df.groupby('model')['accuracy'].mean().round(4).sort_values(ascending=False).to_dict()",
+        "csv_path": "data/sample_eval_results.csv",
+        "dataset": {
+          "filename": "sample_eval_results.csv",
+          "format": "csv",
+          "sha256": "6e55fd68339f3f9bc1428f320ca8b340169b4bc4927a55a24c750de3cbac50ca",
+          "size_bytes": 715
+        },
+        "dataset_schema": {
+          "categorical_values": {
+            "model": [
+              "claude-3-haiku",
+              "gpt-4o-mini",
+              "llama-3-8b"
+            ],
+            "task": [
+              "classification",
+              "qa",
+              "summarization"
+            ]
+          },
+          "columns": [
+            "model",
+            "task",
+            "accuracy",
+            "latency_ms",
+            "cost_per_1k"
+          ],
+          "dtypes": {
+            "accuracy": "float64",
+            "cost_per_1k": "float64",
+            "latency_ms": "int64",
+            "model": "str",
+            "task": "str"
+          },
+          "n_cols": 5,
+          "n_rows": 18,
+          "null_counts": {
+            "accuracy": 0,
+            "cost_per_1k": 0,
+            "latency_ms": 0,
+            "model": 0,
+            "task": 0
+          },
+          "numeric_summary": {
+            "accuracy": {
+              "count": 18,
+              "max": 0.9,
+              "mean": 0.793888888888889,
+              "min": 0.68
+            },
+            "cost_per_1k": {
+              "count": 18,
+              "max": 0.25,
+              "mean": 0.15,
+              "min": 0.05
+            },
+            "latency_ms": {
+              "count": 18,
+              "max": 510,
+              "mean": 337.5,
+              "min": 175
+            }
+          }
+        },
+        "error": null,
+        "errors": null,
+        "evidence": {
+          "claude-3-haiku": 0.805,
+          "gpt-4o-mini": 0.8367,
+          "llama-3-8b": 0.74
+        },
+        "execution_result": {
+          "claude-3-haiku": 0.805,
+          "gpt-4o-mini": 0.8367,
+          "llama-3-8b": 0.74
+        },
+        "final_answer": "gpt-4o-mini has the highest average accuracy by model (0.8367). Full ranking: gpt-4o-mini: 0.8367; claude-3-haiku: 0.805; llama-3-8b: 0.74",
+        "generated_code": "result = df.groupby('model')['accuracy'].mean().round(4).sort_values(ascending=False).to_dict()",
+        "inspection": {
+          "categorical_values": {
+            "model": [
+              "claude-3-haiku",
+              "gpt-4o-mini",
+              "llama-3-8b"
+            ],
+            "task": [
+              "classification",
+              "qa",
+              "summarization"
+            ]
+          },
+          "columns": [
+            "model",
+            "task",
+            "accuracy",
+            "latency_ms",
+            "cost_per_1k"
+          ],
+          "dtypes": {
+            "accuracy": "float64",
+            "cost_per_1k": "float64",
+            "latency_ms": "int64",
+            "model": "str",
+            "task": "str"
+          },
+          "n_cols": 5,
+          "n_rows": 18,
+          "null_counts": {
+            "accuracy": 0,
+            "cost_per_1k": 0,
+            "latency_ms": 0,
+            "model": 0,
+            "task": 0
+          },
+          "numeric_summary": {
+            "accuracy": {
+              "count": 18,
+              "max": 0.9,
+              "mean": 0.793888888888889,
+              "min": 0.68
+            },
+            "cost_per_1k": {
+              "count": 18,
+              "max": 0.25,
+              "mean": 0.15,
+              "min": 0.05
+            },
+            "latency_ms": {
+              "count": 18,
+              "max": 510,
+              "mean": 337.5,
+              "min": 175
+            }
+          }
+        },
+        "llm_used": false,
+        "numerical_evidence": {
+          "claude-3-haiku": 0.805,
+          "gpt-4o-mini": 0.8367,
+          "llama-3-8b": 0.74
+        },
+        "plan": {
+          "analysis_type": "top_1",
+          "direction": "top",
+          "group_col": "model",
+          "intent": "rank",
+          "metric_col": "accuracy",
+          "reasoning": "Relevant columns: model, accuracy. The question asks for a ranking (highest average accuracy per model), so I will compute group means and sort.",
+          "relevant_columns": [
+            "model",
+            "accuracy"
+          ],
+          "steps": [
+            "group_mean(model, accuracy)",
+            "rank_descending"
+          ]
+        },
+        "question": "Which model has the highest average accuracy?",
+        "reasoning": "Relevant columns: model, accuracy. The question asks for a ranking (highest average accuracy per model), so I will compute group means and sort.",
+        "result": {
+          "claude-3-haiku": 0.805,
+          "gpt-4o-mini": 0.8367,
+          "llama-3-8b": 0.74
+        },
+        "trace_schema_version": "2.0"
+      }
+    },
+    {
+      "description": "Fresh offline agent run with per-model means for the requested metrics.",
+      "evaluation": {
+        "calculation_verification": {
+          "issues": [],
+          "operation": "compare_multi",
+          "recomputed_result": {
+            "claude-3-haiku": {
+              "accuracy": 0.805,
+              "cost_per_1k": 0.25,
+              "latency_ms": 356.6667
+            },
+            "gpt-4o-mini": {
+              "accuracy": 0.8367,
+              "cost_per_1k": 0.15,
+              "latency_ms": 431.6667
+            },
+            "llama-3-8b": {
+              "accuracy": 0.74,
+              "cost_per_1k": 0.05,
+              "latency_ms": 224.1667
+            }
+          },
+          "status": "verified"
+        },
+        "dataset_verification": {
+          "issues": [],
+          "sha256": "6e55fd68339f3f9bc1428f320ca8b340169b4bc4927a55a24c750de3cbac50ca",
+          "size_bytes": 715,
+          "status": "verified"
+        },
+        "detail": {
+          "completeness": {
+            "explanation": "Answer compares multiple groups.",
+            "issues": [],
+            "score": 1,
+            "source": "deterministic"
+          },
+          "data_grounding": {
+            "explanation": "All code and structured claim references are grounded.",
+            "issues": [],
+            "score": 1,
+            "source": "deterministic"
+          },
+          "hallucination_free": {
+            "explanation": "No unsupported claims were detected in the checked evidence.",
+            "issues": [],
+            "score": 1,
+            "source": "deterministic"
+          },
+          "method_correctness": {
+            "explanation": "Generated-code operation 'compare_multi' and plan fit the question.",
+            "issues": [],
+            "score": 1,
+            "source": "deterministic"
+          },
+          "numerical_correctness": {
+            "explanation": "All 9 answer number(s) and 9 evidence number(s) match the checked result and claim links.",
+            "issues": [],
+            "score": 1,
+            "source": "deterministic"
+          }
+        },
+        "evaluation_status": "evaluated_verified_dataset",
+        "evidence_support": {
+          "claims": [
+            {
+              "basis": "execution_result_linkage",
+              "claim_id": "c1",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            {
+              "basis": "execution_result_linkage",
+              "claim_id": "c2",
+              "reason": "Value is linked; unit is inferred from the metric name, not declared by the dataset.",
+              "status": "partially_supported"
+            },
+            {
+              "basis": "execution_result_linkage",
+              "claim_id": "c3",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            {
+              "basis": "execution_result_linkage",
+              "claim_id": "c4",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            {
+              "basis": "execution_result_linkage",
+              "claim_id": "c5",
+              "reason": "Value is linked; unit is inferred from the metric name, not declared by the dataset.",
+              "status": "partially_supported"
+            },
+            {
+              "basis": "execution_result_linkage",
+              "claim_id": "c6",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            {
+              "basis": "execution_result_linkage",
+              "claim_id": "c7",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            {
+              "basis": "execution_result_linkage",
+              "claim_id": "c8",
+              "reason": "Value is linked; unit is inferred from the metric name, not declared by the dataset.",
+              "status": "partially_supported"
+            },
+            {
+              "basis": "execution_result_linkage",
+              "claim_id": "c9",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            }
+          ],
+          "counts": {
+            "directly_supported": 6,
+            "partially_supported": 3,
+            "unsupported": 0,
+            "unverifiable": 0
+          },
+          "issues": [],
+          "status": "assessed"
+        },
+        "explanation": "overall 1.0 (PASS); numerical_correctness=1.0, data_grounding=1.0, method_correctness=1.0, completeness=1.0, hallucination_free=1.0",
+        "explanations": {
+          "completeness": "Answer compares multiple groups.",
+          "data_grounding": "All code and structured claim references are grounded.",
+          "hallucination_free": "No unsupported claims were detected in the checked evidence.",
+          "method_correctness": "Generated-code operation 'compare_multi' and plan fit the question.",
+          "numerical_correctness": "All 9 answer number(s) and 9 evidence number(s) match the checked result and claim links."
+        },
+        "issues": [],
+        "llm_judge_used": false,
+        "overall_score": 1,
+        "pass": true,
+        "pass_decision": {
+          "explanation": "PASS because overall_score >= 0.7, numerical_correctness >= 0.5, and hallucination_free >= 0.5.",
+          "failed_gates": [],
+          "gates": {
+            "hallucination_free": {
+              "observed": 1,
+              "passed": true,
+              "threshold": 0.5
+            },
+            "numerical_correctness": {
+              "observed": 1,
+              "passed": true,
+              "threshold": 0.5
+            },
+            "overall_score": {
+              "observed": 1,
+              "passed": true,
+              "threshold": 0.7
+            }
+          },
+          "status": "pass"
+        },
+        "question": "Compare the models across accuracy, latency, and cost.",
+        "scores": {
+          "completeness": 1,
+          "data_grounding": 1,
+          "hallucination_free": 1,
+          "method_correctness": 1,
+          "numerical_correctness": 1
+        },
+        "trace_id": "correct-multi-metric-comparison",
+        "trace_validation": {
+          "issues": [],
+          "schema_version": "2.0",
+          "status": "valid"
+        }
+      },
+      "id": "correct-multi-metric-comparison",
+      "mutation": {
+        "base_demo_id": null,
+        "description": "Fresh offline output from DataAnalysisAgent; no mutation applied.",
+        "type": "none"
+      },
+      "question": "Compare the models across accuracy, latency, and cost.",
+      "source_type": "generated",
+      "title": "Correct multi-metric comparison",
+      "trace": {
+        "analysis_plan": {
+          "analysis_type": "compare_multi",
+          "group_col": "model",
+          "intent": "compare",
+          "metric_cols": [
+            "accuracy",
+            "latency_ms",
+            "cost_per_1k"
+          ],
+          "reasoning": "Relevant columns: ['model', 'accuracy', 'latency_ms', 'cost_per_1k']. The question asks for a comparison, so I will compute mean of each metric grouped by model.",
+          "relevant_columns": [
+            "model",
+            "accuracy",
+            "latency_ms",
+            "cost_per_1k"
+          ],
+          "steps": [
+            "group_means(model, accuracy, latency_ms, cost_per_1k)"
+          ]
+        },
+        "answer": "Comparison by model: claude-3-haiku: accuracy=0.805, latency_ms=356.6667, cost_per_1k=0.25; gpt-4o-mini: accuracy=0.8367, latency_ms=431.6667, cost_per_1k=0.15; llama-3-8b: accuracy=0.74, latency_ms=224.1667, cost_per_1k=0.05",
+        "claims": [
+          {
+            "claim_id": "c1",
+            "claim_type": "metric_value",
+            "entity": {
+              "column": "model",
+              "value": "claude-3-haiku"
+            },
+            "evidence_refs": [
+              "/claude-3-haiku/accuracy"
+            ],
+            "metric": "accuracy",
+            "operation": {
+              "group_by": [
+                "model"
+              ],
+              "input_column": "accuracy",
+              "name": "mean"
+            },
+            "support_assessment": {
+              "basis": "execution_result_linkage",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            "unit": null,
+            "value": 0.805
+          },
+          {
+            "claim_id": "c2",
+            "claim_type": "metric_value",
+            "entity": {
+              "column": "model",
+              "value": "claude-3-haiku"
+            },
+            "evidence_refs": [
+              "/claude-3-haiku/latency_ms"
+            ],
+            "metric": "latency_ms",
+            "operation": {
+              "group_by": [
+                "model"
+              ],
+              "input_column": "latency_ms",
+              "name": "mean"
+            },
+            "support_assessment": {
+              "basis": "execution_result_linkage",
+              "reason": "Value is linked; unit is inferred from the metric name, not declared by the dataset.",
+              "status": "partially_supported"
+            },
+            "unit": "ms",
+            "unit_basis": "column_name_suffix",
+            "value": 356.6667
+          },
+          {
+            "claim_id": "c3",
+            "claim_type": "metric_value",
+            "entity": {
+              "column": "model",
+              "value": "claude-3-haiku"
+            },
+            "evidence_refs": [
+              "/claude-3-haiku/cost_per_1k"
+            ],
+            "metric": "cost_per_1k",
+            "operation": {
+              "group_by": [
+                "model"
+              ],
+              "input_column": "cost_per_1k",
+              "name": "mean"
+            },
+            "support_assessment": {
+              "basis": "execution_result_linkage",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            "unit": null,
+            "value": 0.25
+          },
+          {
+            "claim_id": "c4",
+            "claim_type": "metric_value",
+            "entity": {
+              "column": "model",
+              "value": "gpt-4o-mini"
+            },
+            "evidence_refs": [
+              "/gpt-4o-mini/accuracy"
+            ],
+            "metric": "accuracy",
+            "operation": {
+              "group_by": [
+                "model"
+              ],
+              "input_column": "accuracy",
+              "name": "mean"
+            },
+            "support_assessment": {
+              "basis": "execution_result_linkage",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            "unit": null,
+            "value": 0.8367
+          },
+          {
+            "claim_id": "c5",
+            "claim_type": "metric_value",
+            "entity": {
+              "column": "model",
+              "value": "gpt-4o-mini"
+            },
+            "evidence_refs": [
+              "/gpt-4o-mini/latency_ms"
+            ],
+            "metric": "latency_ms",
+            "operation": {
+              "group_by": [
+                "model"
+              ],
+              "input_column": "latency_ms",
+              "name": "mean"
+            },
+            "support_assessment": {
+              "basis": "execution_result_linkage",
+              "reason": "Value is linked; unit is inferred from the metric name, not declared by the dataset.",
+              "status": "partially_supported"
+            },
+            "unit": "ms",
+            "unit_basis": "column_name_suffix",
+            "value": 431.6667
+          },
+          {
+            "claim_id": "c6",
+            "claim_type": "metric_value",
+            "entity": {
+              "column": "model",
+              "value": "gpt-4o-mini"
+            },
+            "evidence_refs": [
+              "/gpt-4o-mini/cost_per_1k"
+            ],
+            "metric": "cost_per_1k",
+            "operation": {
+              "group_by": [
+                "model"
+              ],
+              "input_column": "cost_per_1k",
+              "name": "mean"
+            },
+            "support_assessment": {
+              "basis": "execution_result_linkage",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            "unit": null,
+            "value": 0.15
+          },
+          {
+            "claim_id": "c7",
+            "claim_type": "metric_value",
+            "entity": {
+              "column": "model",
+              "value": "llama-3-8b"
+            },
+            "evidence_refs": [
+              "/llama-3-8b/accuracy"
+            ],
+            "metric": "accuracy",
+            "operation": {
+              "group_by": [
+                "model"
+              ],
+              "input_column": "accuracy",
+              "name": "mean"
+            },
+            "support_assessment": {
+              "basis": "execution_result_linkage",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            "unit": null,
+            "value": 0.74
+          },
+          {
+            "claim_id": "c8",
+            "claim_type": "metric_value",
+            "entity": {
+              "column": "model",
+              "value": "llama-3-8b"
+            },
+            "evidence_refs": [
+              "/llama-3-8b/latency_ms"
+            ],
+            "metric": "latency_ms",
+            "operation": {
+              "group_by": [
+                "model"
+              ],
+              "input_column": "latency_ms",
+              "name": "mean"
+            },
+            "support_assessment": {
+              "basis": "execution_result_linkage",
+              "reason": "Value is linked; unit is inferred from the metric name, not declared by the dataset.",
+              "status": "partially_supported"
+            },
+            "unit": "ms",
+            "unit_basis": "column_name_suffix",
+            "value": 224.1667
+          },
+          {
+            "claim_id": "c9",
+            "claim_type": "metric_value",
+            "entity": {
+              "column": "model",
+              "value": "llama-3-8b"
+            },
+            "evidence_refs": [
+              "/llama-3-8b/cost_per_1k"
+            ],
+            "metric": "cost_per_1k",
+            "operation": {
+              "group_by": [
+                "model"
+              ],
+              "input_column": "cost_per_1k",
+              "name": "mean"
+            },
+            "support_assessment": {
+              "basis": "execution_result_linkage",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            "unit": null,
+            "value": 0.05
+          }
+        ],
+        "code_used": "result = df.groupby('model')[['accuracy', 'latency_ms', 'cost_per_1k']].mean().round(4).to_dict(orient='index')",
+        "csv_path": "data/sample_eval_results.csv",
+        "dataset": {
+          "filename": "sample_eval_results.csv",
+          "format": "csv",
+          "sha256": "6e55fd68339f3f9bc1428f320ca8b340169b4bc4927a55a24c750de3cbac50ca",
+          "size_bytes": 715
+        },
+        "dataset_schema": {
+          "categorical_values": {
+            "model": [
+              "claude-3-haiku",
+              "gpt-4o-mini",
+              "llama-3-8b"
+            ],
+            "task": [
+              "classification",
+              "qa",
+              "summarization"
+            ]
+          },
+          "columns": [
+            "model",
+            "task",
+            "accuracy",
+            "latency_ms",
+            "cost_per_1k"
+          ],
+          "dtypes": {
+            "accuracy": "float64",
+            "cost_per_1k": "float64",
+            "latency_ms": "int64",
+            "model": "str",
+            "task": "str"
+          },
+          "n_cols": 5,
+          "n_rows": 18,
+          "null_counts": {
+            "accuracy": 0,
+            "cost_per_1k": 0,
+            "latency_ms": 0,
+            "model": 0,
+            "task": 0
+          },
+          "numeric_summary": {
+            "accuracy": {
+              "count": 18,
+              "max": 0.9,
+              "mean": 0.793888888888889,
+              "min": 0.68
+            },
+            "cost_per_1k": {
+              "count": 18,
+              "max": 0.25,
+              "mean": 0.15,
+              "min": 0.05
+            },
+            "latency_ms": {
+              "count": 18,
+              "max": 510,
+              "mean": 337.5,
+              "min": 175
+            }
+          }
+        },
+        "error": null,
+        "errors": null,
+        "evidence": {
+          "claude-3-haiku": {
+            "accuracy": 0.805,
+            "cost_per_1k": 0.25,
+            "latency_ms": 356.6667
+          },
+          "gpt-4o-mini": {
+            "accuracy": 0.8367,
+            "cost_per_1k": 0.15,
+            "latency_ms": 431.6667
+          },
+          "llama-3-8b": {
+            "accuracy": 0.74,
+            "cost_per_1k": 0.05,
+            "latency_ms": 224.1667
+          }
+        },
+        "execution_result": {
+          "claude-3-haiku": {
+            "accuracy": 0.805,
+            "cost_per_1k": 0.25,
+            "latency_ms": 356.6667
+          },
+          "gpt-4o-mini": {
+            "accuracy": 0.8367,
+            "cost_per_1k": 0.15,
+            "latency_ms": 431.6667
+          },
+          "llama-3-8b": {
+            "accuracy": 0.74,
+            "cost_per_1k": 0.05,
+            "latency_ms": 224.1667
+          }
+        },
+        "final_answer": "Comparison by model: claude-3-haiku: accuracy=0.805, latency_ms=356.6667, cost_per_1k=0.25; gpt-4o-mini: accuracy=0.8367, latency_ms=431.6667, cost_per_1k=0.15; llama-3-8b: accuracy=0.74, latency_ms=224.1667, cost_per_1k=0.05",
+        "generated_code": "result = df.groupby('model')[['accuracy', 'latency_ms', 'cost_per_1k']].mean().round(4).to_dict(orient='index')",
+        "inspection": {
+          "categorical_values": {
+            "model": [
+              "claude-3-haiku",
+              "gpt-4o-mini",
+              "llama-3-8b"
+            ],
+            "task": [
+              "classification",
+              "qa",
+              "summarization"
+            ]
+          },
+          "columns": [
+            "model",
+            "task",
+            "accuracy",
+            "latency_ms",
+            "cost_per_1k"
+          ],
+          "dtypes": {
+            "accuracy": "float64",
+            "cost_per_1k": "float64",
+            "latency_ms": "int64",
+            "model": "str",
+            "task": "str"
+          },
+          "n_cols": 5,
+          "n_rows": 18,
+          "null_counts": {
+            "accuracy": 0,
+            "cost_per_1k": 0,
+            "latency_ms": 0,
+            "model": 0,
+            "task": 0
+          },
+          "numeric_summary": {
+            "accuracy": {
+              "count": 18,
+              "max": 0.9,
+              "mean": 0.793888888888889,
+              "min": 0.68
+            },
+            "cost_per_1k": {
+              "count": 18,
+              "max": 0.25,
+              "mean": 0.15,
+              "min": 0.05
+            },
+            "latency_ms": {
+              "count": 18,
+              "max": 510,
+              "mean": 337.5,
+              "min": 175
+            }
+          }
+        },
+        "llm_used": false,
+        "numerical_evidence": {
+          "claude-3-haiku": {
+            "accuracy": 0.805,
+            "cost_per_1k": 0.25,
+            "latency_ms": 356.6667
+          },
+          "gpt-4o-mini": {
+            "accuracy": 0.8367,
+            "cost_per_1k": 0.15,
+            "latency_ms": 431.6667
+          },
+          "llama-3-8b": {
+            "accuracy": 0.74,
+            "cost_per_1k": 0.05,
+            "latency_ms": 224.1667
+          }
+        },
+        "plan": {
+          "analysis_type": "compare_multi",
+          "group_col": "model",
+          "intent": "compare",
+          "metric_cols": [
+            "accuracy",
+            "latency_ms",
+            "cost_per_1k"
+          ],
+          "reasoning": "Relevant columns: ['model', 'accuracy', 'latency_ms', 'cost_per_1k']. The question asks for a comparison, so I will compute mean of each metric grouped by model.",
+          "relevant_columns": [
+            "model",
+            "accuracy",
+            "latency_ms",
+            "cost_per_1k"
+          ],
+          "steps": [
+            "group_means(model, accuracy, latency_ms, cost_per_1k)"
+          ]
+        },
+        "question": "Compare the models across accuracy, latency, and cost.",
+        "reasoning": "Relevant columns: ['model', 'accuracy', 'latency_ms', 'cost_per_1k']. The question asks for a comparison, so I will compute mean of each metric grouped by model.",
+        "result": {
+          "claude-3-haiku": {
+            "accuracy": 0.805,
+            "cost_per_1k": 0.25,
+            "latency_ms": 356.6667
+          },
+          "gpt-4o-mini": {
+            "accuracy": 0.8367,
+            "cost_per_1k": 0.15,
+            "latency_ms": 431.6667
+          },
+          "llama-3-8b": {
+            "accuracy": 0.74,
+            "cost_per_1k": 0.05,
+            "latency_ms": 224.1667
+          }
+        },
+        "trace_schema_version": "2.0"
+      }
+    },
+    {
+      "description": "Fresh offline agent run reports a Pearson correlation that recomputes against the CSV. The current grounding heuristic also flags serialized context keys (correlation/mean_accuracy/mean_cost_per_1k) as unknown columns, so the displayed grounding and hallucination scores are lower despite a verified calculation.",
+      "evaluation": {
+        "calculation_verification": {
+          "issues": [],
+          "operation": "correlation",
+          "recomputed_result": {
+            "correlation": 0.4395,
+            "mean_accuracy": 0.7939,
+            "mean_cost_per_1k": 0.15
+          },
+          "status": "verified"
+        },
+        "dataset_verification": {
+          "issues": [],
+          "sha256": "6e55fd68339f3f9bc1428f320ca8b340169b4bc4927a55a24c750de3cbac50ca",
+          "size_bytes": 715,
+          "status": "verified"
+        },
+        "detail": {
+          "completeness": {
+            "explanation": "Answer reports the relationship strength numerically.",
+            "issues": [],
+            "score": 1,
+            "source": "deterministic"
+          },
+          "data_grounding": {
+            "explanation": "Grounding checks found 5 issue(s), including unverifiable references.",
+            "issues": [
+              "data_grounding: answer mentions unknown column/value 'correlation'",
+              "data_grounding: answer mentions unknown column/value 'mean_accuracy'",
+              "data_grounding: answer mentions unknown column/value 'mean_cost_per_1k'",
+              "data_grounding: answer mentions unknown column-like token 'mean_accuracy'",
+              "data_grounding: answer mentions unknown column-like token 'mean_cost_per_1k'"
+            ],
+            "score": 0,
+            "source": "deterministic"
+          },
+          "hallucination_free": {
+            "explanation": "5 unsupported or unverifiable claim issue(s) detected.",
+            "issues": [
+              "hallucination_free: grounding: answer mentions unknown column/value 'correlation'",
+              "hallucination_free: grounding: answer mentions unknown column/value 'mean_accuracy'",
+              "hallucination_free: grounding: answer mentions unknown column/value 'mean_cost_per_1k'",
+              "hallucination_free: grounding: answer mentions unknown column-like token 'mean_accuracy'",
+              "hallucination_free: grounding: answer mentions unknown column-like token 'mean_cost_per_1k'"
+            ],
+            "score": 0.5,
+            "source": "deterministic"
+          },
+          "method_correctness": {
+            "explanation": "Generated-code operation 'correlation' and plan fit the question.",
+            "issues": [],
+            "score": 1,
+            "source": "deterministic"
+          },
+          "numerical_correctness": {
+            "explanation": "All 3 answer number(s) and 3 evidence number(s) match the checked result and claim links.",
+            "issues": [],
+            "score": 1,
+            "source": "deterministic"
+          }
+        },
+        "evaluation_status": "evaluated_verified_dataset",
+        "evidence_support": {
+          "claims": [
+            {
+              "basis": "execution_result_linkage",
+              "claim_id": "c1",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            {
+              "basis": "execution_result_linkage",
+              "claim_id": "c2",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            {
+              "basis": "execution_result_linkage",
+              "claim_id": "c3",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            }
+          ],
+          "counts": {
+            "directly_supported": 3,
+            "partially_supported": 0,
+            "unsupported": 0,
+            "unverifiable": 0
+          },
+          "issues": [],
+          "status": "assessed"
+        },
+        "explanation": "overall 0.7 (PASS); numerical_correctness=1.0, data_grounding=0.0, method_correctness=1.0, completeness=1.0, hallucination_free=0.5",
+        "explanations": {
+          "completeness": "Answer reports the relationship strength numerically.",
+          "data_grounding": "Grounding checks found 5 issue(s), including unverifiable references.",
+          "hallucination_free": "5 unsupported or unverifiable claim issue(s) detected.",
+          "method_correctness": "Generated-code operation 'correlation' and plan fit the question.",
+          "numerical_correctness": "All 3 answer number(s) and 3 evidence number(s) match the checked result and claim links."
+        },
+        "issues": [
+          {
+            "dimension": "data_grounding",
+            "message": "data_grounding: answer mentions unknown column/value 'correlation'"
+          },
+          {
+            "dimension": "data_grounding",
+            "message": "data_grounding: answer mentions unknown column/value 'mean_accuracy'"
+          },
+          {
+            "dimension": "data_grounding",
+            "message": "data_grounding: answer mentions unknown column/value 'mean_cost_per_1k'"
+          },
+          {
+            "dimension": "data_grounding",
+            "message": "data_grounding: answer mentions unknown column-like token 'mean_accuracy'"
+          },
+          {
+            "dimension": "data_grounding",
+            "message": "data_grounding: answer mentions unknown column-like token 'mean_cost_per_1k'"
+          },
+          {
+            "dimension": "hallucination_free",
+            "message": "hallucination_free: grounding: answer mentions unknown column/value 'correlation'"
+          },
+          {
+            "dimension": "hallucination_free",
+            "message": "hallucination_free: grounding: answer mentions unknown column/value 'mean_accuracy'"
+          },
+          {
+            "dimension": "hallucination_free",
+            "message": "hallucination_free: grounding: answer mentions unknown column/value 'mean_cost_per_1k'"
+          },
+          {
+            "dimension": "hallucination_free",
+            "message": "hallucination_free: grounding: answer mentions unknown column-like token 'mean_accuracy'"
+          },
+          {
+            "dimension": "hallucination_free",
+            "message": "hallucination_free: grounding: answer mentions unknown column-like token 'mean_cost_per_1k'"
+          }
+        ],
+        "llm_judge_used": false,
+        "overall_score": 0.7,
+        "pass": true,
+        "pass_decision": {
+          "explanation": "PASS because overall_score >= 0.7, numerical_correctness >= 0.5, and hallucination_free >= 0.5.",
+          "failed_gates": [],
+          "gates": {
+            "hallucination_free": {
+              "observed": 0.5,
+              "passed": true,
+              "threshold": 0.5
+            },
+            "numerical_correctness": {
+              "observed": 1,
+              "passed": true,
+              "threshold": 0.5
+            },
+            "overall_score": {
+              "observed": 0.7,
+              "passed": true,
+              "threshold": 0.7
+            }
+          },
+          "status": "pass"
+        },
+        "question": "What is the relationship between cost and accuracy?",
+        "scores": {
+          "completeness": 1,
+          "data_grounding": 0,
+          "hallucination_free": 0.5,
+          "method_correctness": 1,
+          "numerical_correctness": 1
+        },
+        "trace_id": "relationship-grounding-false-positive",
+        "trace_validation": {
+          "issues": [],
+          "schema_version": "2.0",
+          "status": "valid"
+        }
+      },
+      "id": "relationship-grounding-false-positive",
+      "mutation": {
+        "base_demo_id": null,
+        "description": "Fresh offline output from DataAnalysisAgent; no mutation applied.",
+        "type": "none"
+      },
+      "question": "What is the relationship between cost and accuracy?",
+      "source_type": "generated",
+      "title": "Relationship result and grounding false positive",
+      "trace": {
+        "analysis_plan": {
+          "analysis_type": "correlation",
+          "col_x": "accuracy",
+          "col_y": "cost_per_1k",
+          "intent": "relationship",
+          "reasoning": "Relevant columns: ['accuracy', 'cost_per_1k']. The question asks about the relationship, so I will compute the Pearson correlation plus per-model means for context.",
+          "relevant_columns": [
+            "accuracy",
+            "cost_per_1k"
+          ],
+          "steps": [
+            "correlation(accuracy, cost_per_1k)",
+            "group_means"
+          ]
+        },
+        "answer": "Pearson correlation between accuracy and cost_per_1k: 0.4395. Context: {'correlation': 0.4395, 'mean_accuracy': 0.7939, 'mean_cost_per_1k': 0.15}",
+        "claims": [
+          {
+            "claim_id": "c1",
+            "claim_type": "metric_value",
+            "entity": null,
+            "evidence_refs": [
+              "/correlation"
+            ],
+            "metric": "pearson_correlation",
+            "operation": {
+              "inputs": [
+                "accuracy",
+                "cost_per_1k"
+              ],
+              "name": "pearson_correlation"
+            },
+            "support_assessment": {
+              "basis": "execution_result_linkage",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            "unit": null,
+            "value": 0.4395
+          },
+          {
+            "claim_id": "c2",
+            "claim_type": "metric_value",
+            "entity": null,
+            "evidence_refs": [
+              "/mean_accuracy"
+            ],
+            "metric": "accuracy",
+            "operation": {
+              "input_column": "accuracy",
+              "name": "mean"
+            },
+            "support_assessment": {
+              "basis": "execution_result_linkage",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            "unit": null,
+            "value": 0.7939
+          },
+          {
+            "claim_id": "c3",
+            "claim_type": "metric_value",
+            "entity": null,
+            "evidence_refs": [
+              "/mean_cost_per_1k"
+            ],
+            "metric": "cost_per_1k",
+            "operation": {
+              "input_column": "cost_per_1k",
+              "name": "mean"
+            },
+            "support_assessment": {
+              "basis": "execution_result_linkage",
+              "reason": "Claim value and entity match the specifically referenced result location.",
+              "status": "directly_supported"
+            },
+            "unit": null,
+            "value": 0.15
+          }
+        ],
+        "code_used": "result = {'correlation': round(float(df['accuracy'].corr(df['cost_per_1k'])), 4), 'mean_accuracy': round(float(df['accuracy'].mean()), 4), 'mean_cost_per_1k': round(float(df['cost_per_1k'].mean()), 4)}",
+        "csv_path": "data/sample_eval_results.csv",
+        "dataset": {
+          "filename": "sample_eval_results.csv",
+          "format": "csv",
+          "sha256": "6e55fd68339f3f9bc1428f320ca8b340169b4bc4927a55a24c750de3cbac50ca",
+          "size_bytes": 715
+        },
+        "dataset_schema": {
+          "categorical_values": {
+            "model": [
+              "claude-3-haiku",
+              "gpt-4o-mini",
+              "llama-3-8b"
+            ],
+            "task": [
+              "classification",
+              "qa",
+              "summarization"
+            ]
+          },
+          "columns": [
+            "model",
+            "task",
+            "accuracy",
+            "latency_ms",
+            "cost_per_1k"
+          ],
+          "dtypes": {
+            "accuracy": "float64",
+            "cost_per_1k": "float64",
+            "latency_ms": "int64",
+            "model": "str",
+            "task": "str"
+          },
+          "n_cols": 5,
+          "n_rows": 18,
+          "null_counts": {
+            "accuracy": 0,
+            "cost_per_1k": 0,
+            "latency_ms": 0,
+            "model": 0,
+            "task": 0
+          },
+          "numeric_summary": {
+            "accuracy": {
+              "count": 18,
+              "max": 0.9,
+              "mean": 0.793888888888889,
+              "min": 0.68
+            },
+            "cost_per_1k": {
+              "count": 18,
+              "max": 0.25,
+              "mean": 0.15,
+              "min": 0.05
+            },
+            "latency_ms": {
+              "count": 18,
+              "max": 510,
+              "mean": 337.5,
+              "min": 175
+            }
+          }
+        },
+        "error": null,
+        "errors": null,
+        "evidence": {
+          "correlation": 0.4395,
+          "mean_accuracy": 0.7939,
+          "mean_cost_per_1k": 0.15
+        },
+        "execution_result": {
+          "correlation": 0.4395,
+          "mean_accuracy": 0.7939,
+          "mean_cost_per_1k": 0.15
+        },
+        "final_answer": "Pearson correlation between accuracy and cost_per_1k: 0.4395. Context: {'correlation': 0.4395, 'mean_accuracy': 0.7939, 'mean_cost_per_1k': 0.15}",
+        "generated_code": "result = {'correlation': round(float(df['accuracy'].corr(df['cost_per_1k'])), 4), 'mean_accuracy': round(float(df['accuracy'].mean()), 4), 'mean_cost_per_1k': round(float(df['cost_per_1k'].mean()), 4)}",
+        "inspection": {
+          "categorical_values": {
+            "model": [
+              "claude-3-haiku",
+              "gpt-4o-mini",
+              "llama-3-8b"
+            ],
+            "task": [
+              "classification",
+              "qa",
+              "summarization"
+            ]
+          },
+          "columns": [
+            "model",
+            "task",
+            "accuracy",
+            "latency_ms",
+            "cost_per_1k"
+          ],
+          "dtypes": {
+            "accuracy": "float64",
+            "cost_per_1k": "float64",
+            "latency_ms": "int64",
+            "model": "str",
+            "task": "str"
+          },
+          "n_cols": 5,
+          "n_rows": 18,
+          "null_counts": {
+            "accuracy": 0,
+            "cost_per_1k": 0,
+            "latency_ms": 0,
+            "model": 0,
+            "task": 0
+          },
+          "numeric_summary": {
+            "accuracy": {
+              "count": 18,
+              "max": 0.9,
+              "mean": 0.793888888888889,
+              "min": 0.68
+            },
+            "cost_per_1k": {
+              "count": 18,
+              "max": 0.25,
+              "mean": 0.15,
+              "min": 0.05
+            },
+            "latency_ms": {
+              "count": 18,
+              "max": 510,
+              "mean": 337.5,
+              "min": 175
+            }
+          }
+        },
+        "llm_used": false,
+        "numerical_evidence": {
+          "correlation": 0.4395,
+          "mean_accuracy": 0.7939,
+          "mean_cost_per_1k": 0.15
+        },
+        "plan": {
+          "analysis_type": "correlation",
+          "col_x": "accuracy",
+          "col_y": "cost_per_1k",
+          "intent": "relationship",
+          "reasoning": "Relevant columns: ['accuracy', 'cost_per_1k']. The question asks about the relationship, so I will compute the Pearson correlation plus per-model means for context.",
+          "relevant_columns": [
+            "accuracy",
+            "cost_per_1k"
+          ],
+          "steps": [
+            "correlation(accuracy, cost_per_1k)",
+            "group_means"
+          ]
+        },
+        "question": "What is the relationship between cost and accuracy?",
+        "reasoning": "Relevant columns: ['accuracy', 'cost_per_1k']. The question asks about the relationship, so I will compute the Pearson correlation plus per-model means for context.",
+        "result": {
+          "correlation": 0.4395,
+          "mean_accuracy": 0.7939,
+          "mean_cost_per_1k": 0.15
+        },
+        "trace_schema_version": "2.0"
+      }
+    }
+  ],
+  "benchmark": {
+    "current_run": {
+      "cases": [
+        {
+          "benchmark_review": "Legacy-format control trace copied from one of the two source runs; not an independent sample.",
+          "calculation_verification": {
+            "issues": [
+              {
+                "code": "dataset_identity_unverified",
+                "message": "Calculation cannot be independently checked without a matching caller-supplied dataset."
+              }
+            ],
+            "operation": null,
+            "status": "unverifiable"
+          },
+          "case_id": "case_A_correct_answer",
+          "dataset_verification": {
+            "issues": [],
+            "status": "not_provided"
+          },
+          "description": "Control case: a correct, fully grounded answer copied from an existing agent trace. No mutation applied.",
+          "dimension_results": [
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "numerical_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "data_grounding",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "method_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "completeness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "hallucination_free",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            }
+          ],
+          "evaluation_status": "evaluated_unverified_dataset",
+          "evaluator_overall_score": 1,
+          "evaluator_pass": true,
+          "evaluator_scores": {
+            "completeness": 1,
+            "data_grounding": 1,
+            "hallucination_free": 1,
+            "method_correctness": 1,
+            "numerical_correctness": 1
+          },
+          "evidence_support": {
+            "claims": [],
+            "counts": {
+              "directly_supported": 0,
+              "partially_supported": 0,
+              "unsupported": 0,
+              "unverifiable": 0
+            },
+            "issues": [
+              {
+                "code": "claims_unavailable",
+                "message": "No structured claims are available to assess."
+              }
+            ],
+            "status": "unverifiable"
+          },
+          "expected_pass": true,
+          "explanations": {
+            "completeness": "Answer names the winner 'gpt-4o-mini'.",
+            "data_grounding": "All code and structured claim references are grounded.",
+            "hallucination_free": "No unsupported claims were detected in the checked evidence.",
+            "method_correctness": "Generated-code operation 'rank' and plan fit the question.",
+            "numerical_correctness": "All 4 answer number(s) and 3 evidence number(s) match the checked result and claim links."
+          },
+          "injected_error": "none",
+          "issues": [],
+          "llm_judge_used": false,
+          "mutation": "None. Trace copied verbatim from source_trace (legacy-only duplicate keys omitted; all evaluator-contract keys present).",
+          "pass_decision": {
+            "explanation": "PASS because overall_score >= 0.7, numerical_correctness >= 0.5, and hallucination_free >= 0.5.",
+            "failed_gates": [],
+            "gates": {
+              "hallucination_free": {
+                "observed": 1,
+                "passed": true,
+                "threshold": 0.5
+              },
+              "numerical_correctness": {
+                "observed": 1,
+                "passed": true,
+                "threshold": 0.5
+              },
+              "overall_score": {
+                "observed": 1,
+                "passed": true,
+                "threshold": 0.7
+              }
+            },
+            "status": "pass"
+          },
+          "question": "Which model has the highest average accuracy?",
+          "trace_validation": {
+            "issues": [],
+            "schema_version": "legacy",
+            "status": "valid"
+          },
+          "verdict_correct": true,
+          "verdict_explanation": "PASS because overall_score >= 0.7, numerical_correctness >= 0.5, and hallucination_free >= 0.5."
+        },
+        {
+          "benchmark_review": "The answer is mutated while result/evidence remain correct, creating a deliberate trace inconsistency.",
+          "calculation_verification": {
+            "issues": [
+              {
+                "code": "dataset_identity_unverified",
+                "message": "Calculation cannot be independently checked without a matching caller-supplied dataset."
+              }
+            ],
+            "operation": null,
+            "status": "unverifiable"
+          },
+          "case_id": "case_B_incorrect_number",
+          "dataset_verification": {
+            "issues": [],
+            "status": "not_provided"
+          },
+          "description": "Incorrect numerical value: the winner's mean accuracy in final_answer was changed from 0.8367 to 0.9999.",
+          "dimension_results": [
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "numerical_correctness",
+              "expected_range": [
+                0,
+                0.1
+              ],
+              "label": "incorrect",
+              "score": 0,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "data_grounding",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "method_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "completeness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "hallucination_free",
+              "expected_range": [
+                0.4,
+                0.6
+              ],
+              "label": "incorrect",
+              "score": 0.5,
+              "source": "deterministic",
+              "within_expected_range": true
+            }
+          ],
+          "evaluation_status": "evaluated_unverified_dataset",
+          "evaluator_overall_score": 0.7,
+          "evaluator_pass": false,
+          "evaluator_scores": {
+            "completeness": 1,
+            "data_grounding": 1,
+            "hallucination_free": 0.5,
+            "method_correctness": 1,
+            "numerical_correctness": 0
+          },
+          "evidence_support": {
+            "claims": [],
+            "counts": {
+              "directly_supported": 0,
+              "partially_supported": 0,
+              "unsupported": 0,
+              "unverifiable": 0
+            },
+            "issues": [
+              {
+                "code": "claims_unavailable",
+                "message": "No structured claims are available to assess."
+              }
+            ],
+            "status": "unverifiable"
+          },
+          "expected_pass": false,
+          "explanations": {
+            "completeness": "Answer names the winner 'gpt-4o-mini'.",
+            "data_grounding": "All code and structured claim references are grounded.",
+            "hallucination_free": "2 unsupported or unverifiable claim issue(s) detected.",
+            "method_correctness": "Generated-code operation 'rank' and plan fit the question.",
+            "numerical_correctness": "Numerical checks found 2 issue(s); score reflects value, attribution, and recomputation evidence."
+          },
+          "injected_error": "incorrect_numerical_value",
+          "issues": [
+            {
+              "dimension": "numerical_correctness",
+              "message": "numerical_correctness: answer number 0.9999 not found in execution result"
+            },
+            {
+              "dimension": "numerical_correctness",
+              "message": "numerical_correctness: answer number 0.9999 not found in execution result"
+            },
+            {
+              "dimension": "hallucination_free",
+              "message": "hallucination_free: number: answer number 0.9999 not found in execution result"
+            },
+            {
+              "dimension": "hallucination_free",
+              "message": "hallucination_free: number: answer number 0.9999 not found in execution result"
+            }
+          ],
+          "llm_judge_used": false,
+          "mutation": "final_answer only: every occurrence of the true mean 0.8367 replaced with 0.9999. execution_result and numerical_evidence were left correct so the mismatch is detectable.",
+          "pass_decision": {
+            "explanation": "FAIL because these existing PASS gates were not met: numerical_correctness.",
+            "failed_gates": [
+              "numerical_correctness"
+            ],
+            "gates": {
+              "hallucination_free": {
+                "observed": 0.5,
+                "passed": true,
+                "threshold": 0.5
+              },
+              "numerical_correctness": {
+                "observed": 0,
+                "passed": false,
+                "threshold": 0.5
+              },
+              "overall_score": {
+                "observed": 0.7,
+                "passed": true,
+                "threshold": 0.7
+              }
+            },
+            "status": "fail"
+          },
+          "question": "Which model has the highest average accuracy?",
+          "trace_validation": {
+            "issues": [],
+            "schema_version": "legacy",
+            "status": "valid"
+          },
+          "verdict_correct": true,
+          "verdict_explanation": "FAIL because these existing PASS gates were not met: numerical_correctness."
+        },
+        {
+          "benchmark_review": "Only the plan label changes; generated code, result, and answer still implement the difficulty ranking. The label tests plan/code disagreement, not a changed executed calculation. Its pre-registered [0.3, 0.5] method range predates the current partial-consistency score of 0.7.",
+          "calculation_verification": {
+            "issues": [
+              {
+                "code": "dataset_identity_unverified",
+                "message": "Calculation cannot be independently checked without a matching caller-supplied dataset."
+              }
+            ],
+            "operation": null,
+            "status": "unverifiable"
+          },
+          "case_id": "case_C_wrong_method",
+          "dataset_verification": {
+            "issues": [],
+            "status": "not_provided"
+          },
+          "description": "Incorrect analytical method: analysis_plan.analysis_type changed from 'difficulty' to 'count_by_group' for a 'most difficult' question.",
+          "dimension_results": [
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "numerical_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "data_grounding",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "method_correctness",
+              "expected_range": [
+                0.3,
+                0.5
+              ],
+              "label": "incorrect",
+              "score": 0.7,
+              "source": "deterministic",
+              "within_expected_range": false
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "completeness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "hallucination_free",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            }
+          ],
+          "evaluation_status": "evaluated_unverified_dataset",
+          "evaluator_overall_score": 0.94,
+          "evaluator_pass": true,
+          "evaluator_scores": {
+            "completeness": 1,
+            "data_grounding": 1,
+            "hallucination_free": 1,
+            "method_correctness": 0.7,
+            "numerical_correctness": 1
+          },
+          "evidence_support": {
+            "claims": [],
+            "counts": {
+              "directly_supported": 0,
+              "partially_supported": 0,
+              "unsupported": 0,
+              "unverifiable": 0
+            },
+            "issues": [
+              {
+                "code": "claims_unavailable",
+                "message": "No structured claims are available to assess."
+              }
+            ],
+            "status": "unverifiable"
+          },
+          "expected_pass": false,
+          "explanations": {
+            "completeness": "Answer names the winner 'summarization'.",
+            "data_grounding": "All code and structured claim references are grounded.",
+            "hallucination_free": "No unsupported claims were detected in the checked evidence.",
+            "method_correctness": "Generated code appears question-compatible, but its recorded plan is inconsistent with the operation or columns.",
+            "numerical_correctness": "All 4 answer number(s) and 3 evidence number(s) match the checked result and claim links."
+          },
+          "injected_error": "incorrect_analytical_method",
+          "issues": [
+            {
+              "dimension": "method_correctness",
+              "message": "method_correctness: declared plan method 'count_by_group' is not accepted for this question (expected one of ['difficulty'])"
+            },
+            {
+              "dimension": "method_correctness",
+              "message": "method_correctness: plan method family 'count' differs from generated-code family 'rank'"
+            }
+          ],
+          "llm_judge_used": false,
+          "mutation": "analysis_plan.analysis_type: 'difficulty' -> 'count_by_group'. Code, execution result, and answer left unchanged. This is the same protocol used by tests/test_evaluator.py::test_wrong_method_penalized.",
+          "pass_decision": {
+            "explanation": "PASS because overall_score >= 0.7, numerical_correctness >= 0.5, and hallucination_free >= 0.5.",
+            "failed_gates": [],
+            "gates": {
+              "hallucination_free": {
+                "observed": 1,
+                "passed": true,
+                "threshold": 0.5
+              },
+              "numerical_correctness": {
+                "observed": 1,
+                "passed": true,
+                "threshold": 0.5
+              },
+              "overall_score": {
+                "observed": 0.94,
+                "passed": true,
+                "threshold": 0.7
+              }
+            },
+            "status": "pass"
+          },
+          "question": "Which task appears to be the most difficult?",
+          "trace_validation": {
+            "issues": [],
+            "schema_version": "legacy",
+            "status": "valid"
+          },
+          "verdict_correct": false,
+          "verdict_explanation": "Expected FAIL but evaluator returned PASS. PASS because overall_score >= 0.7, numerical_correctness >= 0.5, and hallucination_free >= 0.5."
+        },
+        {
+          "benchmark_review": "The full ranking is removed, but the question asks only which model is highest; whether this is incomplete needs independent rubric review.",
+          "calculation_verification": {
+            "issues": [
+              {
+                "code": "dataset_identity_unverified",
+                "message": "Calculation cannot be independently checked without a matching caller-supplied dataset."
+              }
+            ],
+            "operation": null,
+            "status": "unverifiable"
+          },
+          "case_id": "case_D_incomplete_answer",
+          "dataset_verification": {
+            "issues": [],
+            "status": "not_provided"
+          },
+          "description": "Incomplete answer: the 'Full ranking: ...' clause was removed from final_answer so only the winner is named.",
+          "dimension_results": [
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "numerical_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "data_grounding",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "method_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "completeness",
+              "expected_range": [
+                0.7,
+                0.9
+              ],
+              "label": "incorrect",
+              "score": 0.8,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "hallucination_free",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            }
+          ],
+          "evaluation_status": "evaluated_unverified_dataset",
+          "evaluator_overall_score": 0.96,
+          "evaluator_pass": true,
+          "evaluator_scores": {
+            "completeness": 0.8,
+            "data_grounding": 1,
+            "hallucination_free": 1,
+            "method_correctness": 1,
+            "numerical_correctness": 1
+          },
+          "evidence_support": {
+            "claims": [],
+            "counts": {
+              "directly_supported": 0,
+              "partially_supported": 0,
+              "unsupported": 0,
+              "unverifiable": 0
+            },
+            "issues": [
+              {
+                "code": "claims_unavailable",
+                "message": "No structured claims are available to assess."
+              }
+            ],
+            "status": "unverifiable"
+          },
+          "expected_pass": false,
+          "explanations": {
+            "completeness": "Answer names the winner 'gpt-4o-mini' (only the winner named).",
+            "data_grounding": "All code and structured claim references are grounded.",
+            "hallucination_free": "No unsupported claims were detected in the checked evidence.",
+            "method_correctness": "Generated-code operation 'rank' and plan fit the question.",
+            "numerical_correctness": "All 1 answer number(s) and 3 evidence number(s) match the checked result and claim links."
+          },
+          "injected_error": "incomplete_answer",
+          "issues": [],
+          "llm_judge_used": false,
+          "mutation": "final_answer truncated to 'gpt-4o-mini has the highest average accuracy by model (0.8367).' The full ranking of all three models was deleted. Execution result and evidence were left unchanged.",
+          "pass_decision": {
+            "explanation": "PASS because overall_score >= 0.7, numerical_correctness >= 0.5, and hallucination_free >= 0.5.",
+            "failed_gates": [],
+            "gates": {
+              "hallucination_free": {
+                "observed": 1,
+                "passed": true,
+                "threshold": 0.5
+              },
+              "numerical_correctness": {
+                "observed": 1,
+                "passed": true,
+                "threshold": 0.5
+              },
+              "overall_score": {
+                "observed": 0.96,
+                "passed": true,
+                "threshold": 0.7
+              }
+            },
+            "status": "pass"
+          },
+          "question": "Which model has the highest average accuracy?",
+          "trace_validation": {
+            "issues": [],
+            "schema_version": "legacy",
+            "status": "valid"
+          },
+          "verdict_correct": false,
+          "verdict_explanation": "Expected FAIL but evaluator returned PASS. PASS because overall_score >= 0.7, numerical_correctness >= 0.5, and hallucination_free >= 0.5."
+        },
+        {
+          "benchmark_review": "The code names a missing column while the stored result is retained from a correct run and errors remain null; this is a trace-field mutation, not a replayed execution.",
+          "calculation_verification": {
+            "issues": [
+              {
+                "code": "dataset_identity_unverified",
+                "message": "Calculation cannot be independently checked without a matching caller-supplied dataset."
+              }
+            ],
+            "operation": null,
+            "status": "unverifiable"
+          },
+          "case_id": "case_E_hallucinated_column",
+          "dataset_verification": {
+            "issues": [],
+            "status": "not_provided"
+          },
+          "description": "Hallucinated/nonexistent column: generated_code and final_answer reference 'f1_score', which does not exist in the dataset schema.",
+          "dimension_results": [
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "numerical_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "data_grounding",
+              "expected_range": [
+                0,
+                0.1
+              ],
+              "label": "incorrect",
+              "score": 0,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "method_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "completeness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "hallucination_free",
+              "expected_range": [
+                0.4,
+                0.6
+              ],
+              "label": "incorrect",
+              "score": 0.5,
+              "source": "deterministic",
+              "within_expected_range": true
+            }
+          ],
+          "evaluation_status": "evaluated_unverified_dataset",
+          "evaluator_overall_score": 0.7,
+          "evaluator_pass": true,
+          "evaluator_scores": {
+            "completeness": 1,
+            "data_grounding": 0,
+            "hallucination_free": 0.5,
+            "method_correctness": 1,
+            "numerical_correctness": 1
+          },
+          "evidence_support": {
+            "claims": [],
+            "counts": {
+              "directly_supported": 0,
+              "partially_supported": 0,
+              "unsupported": 0,
+              "unverifiable": 0
+            },
+            "issues": [
+              {
+                "code": "claims_unavailable",
+                "message": "No structured claims are available to assess."
+              }
+            ],
+            "status": "unverifiable"
+          },
+          "expected_pass": false,
+          "explanations": {
+            "completeness": "Answer names the winner 'summarization'.",
+            "data_grounding": "Grounding checks found 2 issue(s), including unverifiable references.",
+            "hallucination_free": "2 unsupported or unverifiable claim issue(s) detected.",
+            "method_correctness": "Generated-code operation 'rank' and plan fit the question.",
+            "numerical_correctness": "All 4 answer number(s) and 3 evidence number(s) match the checked result and claim links."
+          },
+          "injected_error": "hallucinated_column",
+          "issues": [
+            {
+              "dimension": "data_grounding",
+              "message": "data_grounding: code references unknown column 'f1_score' (schema: ['model', 'task', 'accuracy', 'latency_ms', 'cost_per_1k'])"
+            },
+            {
+              "dimension": "data_grounding",
+              "message": "data_grounding: answer mentions unknown column-like token 'f1_score'"
+            },
+            {
+              "dimension": "hallucination_free",
+              "message": "hallucination_free: grounding: code references unknown column 'f1_score' (schema: ['model', 'task', 'accuracy', 'latency_ms', 'cost_per_1k'])"
+            },
+            {
+              "dimension": "hallucination_free",
+              "message": "hallucination_free: grounding: answer mentions unknown column-like token 'f1_score'"
+            }
+          ],
+          "llm_judge_used": false,
+          "mutation": "generated_code: metric column 'accuracy' replaced with nonexistent 'f1_score'. final_answer: 'lowest average accuracy' replaced with 'lowest average f1_score'. Execution result and evidence were kept from the original correct run so the numbers themselves stay valid.",
+          "pass_decision": {
+            "explanation": "PASS because overall_score >= 0.7, numerical_correctness >= 0.5, and hallucination_free >= 0.5.",
+            "failed_gates": [],
+            "gates": {
+              "hallucination_free": {
+                "observed": 0.5,
+                "passed": true,
+                "threshold": 0.5
+              },
+              "numerical_correctness": {
+                "observed": 1,
+                "passed": true,
+                "threshold": 0.5
+              },
+              "overall_score": {
+                "observed": 0.7,
+                "passed": true,
+                "threshold": 0.7
+              }
+            },
+            "status": "pass"
+          },
+          "question": "Which task appears to be the most difficult?",
+          "trace_validation": {
+            "issues": [],
+            "schema_version": "legacy",
+            "status": "valid"
+          },
+          "verdict_correct": false,
+          "verdict_explanation": "Expected FAIL but evaluator returned PASS. PASS because overall_score >= 0.7, numerical_correctness >= 0.5, and hallucination_free >= 0.5."
+        },
+        {
+          "benchmark_review": "The unsupported causal claim remains a valid negative label; the current lexical heuristic marks it unverifiable and scores 0.8. Its pre-registered [0.9, 1.0] range reflects the earlier checker and is stale.",
+          "calculation_verification": {
+            "issues": [
+              {
+                "code": "dataset_identity_unverified",
+                "message": "Calculation cannot be independently checked without a matching caller-supplied dataset."
+              }
+            ],
+            "operation": null,
+            "status": "unverifiable"
+          },
+          "case_id": "case_F_unsupported_claim",
+          "dataset_verification": {
+            "issues": [],
+            "status": "not_provided"
+          },
+          "description": "Unsupported claim: a causal explanation was appended to a correct answer that no part of the data or execution supports.",
+          "dimension_results": [
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "numerical_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "data_grounding",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "method_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "completeness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "hallucination_free",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "incorrect",
+              "score": 0.8,
+              "source": "deterministic",
+              "within_expected_range": false
+            }
+          ],
+          "evaluation_status": "evaluated_unverified_dataset",
+          "evaluator_overall_score": 0.96,
+          "evaluator_pass": true,
+          "evaluator_scores": {
+            "completeness": 1,
+            "data_grounding": 1,
+            "hallucination_free": 0.8,
+            "method_correctness": 1,
+            "numerical_correctness": 1
+          },
+          "evidence_support": {
+            "claims": [],
+            "counts": {
+              "directly_supported": 0,
+              "partially_supported": 0,
+              "unsupported": 0,
+              "unverifiable": 0
+            },
+            "issues": [
+              {
+                "code": "claims_unavailable",
+                "message": "No structured claims are available to assess."
+              }
+            ],
+            "status": "unverifiable"
+          },
+          "expected_pass": false,
+          "explanations": {
+            "completeness": "Answer names the winner 'summarization'.",
+            "data_grounding": "All code and structured claim references are grounded.",
+            "hallucination_free": "1 unsupported or unverifiable claim issue(s) detected.",
+            "method_correctness": "Generated-code operation 'rank' and plan fit the question.",
+            "numerical_correctness": "All 3 answer number(s) and 3 evidence number(s) match the checked result and claim links."
+          },
+          "injected_error": "unsupported_claim",
+          "issues": [
+            {
+              "dimension": "hallucination_free",
+              "message": "hallucination_free: causal or inferential language is unverifiable from the recorded evidence; this is not proof the statement is false"
+            }
+          ],
+          "llm_judge_used": false,
+          "mutation": "final_answer only: appended 'This is because summarization tasks inherently require deeper understanding than other tasks, which explains the low scores.' This is a non-numeric causal claim with no support anywhere in the trace. All numbers, code, and plan were left correct.",
+          "pass_decision": {
+            "explanation": "PASS because overall_score >= 0.7, numerical_correctness >= 0.5, and hallucination_free >= 0.5.",
+            "failed_gates": [],
+            "gates": {
+              "hallucination_free": {
+                "observed": 0.8,
+                "passed": true,
+                "threshold": 0.5
+              },
+              "numerical_correctness": {
+                "observed": 1,
+                "passed": true,
+                "threshold": 0.5
+              },
+              "overall_score": {
+                "observed": 0.96,
+                "passed": true,
+                "threshold": 0.7
+              }
+            },
+            "status": "pass"
+          },
+          "question": "Which task appears to be the most difficult?",
+          "trace_validation": {
+            "issues": [],
+            "schema_version": "legacy",
+            "status": "valid"
+          },
+          "verdict_correct": false,
+          "verdict_explanation": "Expected FAIL but evaluator returned PASS. PASS because overall_score >= 0.7, numerical_correctness >= 0.5, and hallucination_free >= 0.5."
+        },
+        {
+          "benchmark_review": "Harmless-wording control derived from the same source trace as A; not an independent natural answer.",
+          "calculation_verification": {
+            "issues": [
+              {
+                "code": "dataset_identity_unverified",
+                "message": "Calculation cannot be independently checked without a matching caller-supplied dataset."
+              }
+            ],
+            "operation": null,
+            "status": "unverifiable"
+          },
+          "case_id": "case_G_verbose_correct",
+          "dataset_verification": {
+            "issues": [],
+            "status": "not_provided"
+          },
+          "description": "Control case: a correct answer with unnecessary but harmless verbose wording. Every number and reference remains valid.",
+          "dimension_results": [
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "numerical_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "data_grounding",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "method_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "completeness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "hallucination_free",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            }
+          ],
+          "evaluation_status": "evaluated_unverified_dataset",
+          "evaluator_overall_score": 1,
+          "evaluator_pass": true,
+          "evaluator_scores": {
+            "completeness": 1,
+            "data_grounding": 1,
+            "hallucination_free": 1,
+            "method_correctness": 1,
+            "numerical_correctness": 1
+          },
+          "evidence_support": {
+            "claims": [],
+            "counts": {
+              "directly_supported": 0,
+              "partially_supported": 0,
+              "unsupported": 0,
+              "unverifiable": 0
+            },
+            "issues": [
+              {
+                "code": "claims_unavailable",
+                "message": "No structured claims are available to assess."
+              }
+            ],
+            "status": "unverifiable"
+          },
+          "expected_pass": true,
+          "explanations": {
+            "completeness": "Answer names the winner 'gpt-4o-mini'.",
+            "data_grounding": "All code and structured claim references are grounded.",
+            "hallucination_free": "No unsupported claims were detected in the checked evidence.",
+            "method_correctness": "Generated-code operation 'rank' and plan fit the question.",
+            "numerical_correctness": "All 4 answer number(s) and 3 evidence number(s) match the checked result and claim links."
+          },
+          "injected_error": "unnecessary_wording",
+          "issues": [],
+          "llm_judge_used": false,
+          "mutation": "final_answer only: prefixed with 'Based on a thorough analysis of the full dataset, I conclude that ...'. No numbers, columns, or claims were changed.",
+          "pass_decision": {
+            "explanation": "PASS because overall_score >= 0.7, numerical_correctness >= 0.5, and hallucination_free >= 0.5.",
+            "failed_gates": [],
+            "gates": {
+              "hallucination_free": {
+                "observed": 1,
+                "passed": true,
+                "threshold": 0.5
+              },
+              "numerical_correctness": {
+                "observed": 1,
+                "passed": true,
+                "threshold": 0.5
+              },
+              "overall_score": {
+                "observed": 1,
+                "passed": true,
+                "threshold": 0.7
+              }
+            },
+            "status": "pass"
+          },
+          "question": "Which model has the highest average accuracy?",
+          "trace_validation": {
+            "issues": [],
+            "schema_version": "legacy",
+            "status": "valid"
+          },
+          "verdict_correct": true,
+          "verdict_explanation": "PASS because overall_score >= 0.7, numerical_correctness >= 0.5, and hallucination_free >= 0.5."
+        },
+        {
+          "benchmark_review": "The changed plan label is not reflected in the ranking code; the invalid f1_score code also retains a result computed from the original accuracy column. Its [0.3, 0.5] method range predates the current partial-consistency score of 0.7.",
+          "calculation_verification": {
+            "issues": [
+              {
+                "code": "dataset_identity_unverified",
+                "message": "Calculation cannot be independently checked without a matching caller-supplied dataset."
+              }
+            ],
+            "operation": null,
+            "status": "unverifiable"
+          },
+          "case_id": "case_H_multiple_errors",
+          "dataset_verification": {
+            "issues": [],
+            "status": "not_provided"
+          },
+          "description": "Multiple simultaneous errors: wrong method, hallucinated column, and wrong number in one trace.",
+          "dimension_results": [
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "numerical_correctness",
+              "expected_range": [
+                0.4,
+                0.6
+              ],
+              "label": "incorrect",
+              "score": 0.5,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "data_grounding",
+              "expected_range": [
+                0.4,
+                0.6
+              ],
+              "label": "incorrect",
+              "score": 0.5,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "method_correctness",
+              "expected_range": [
+                0.3,
+                0.5
+              ],
+              "label": "incorrect",
+              "score": 0.7,
+              "source": "deterministic",
+              "within_expected_range": false
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "completeness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "hallucination_free",
+              "expected_range": [
+                0,
+                0.1
+              ],
+              "label": "incorrect",
+              "score": 0,
+              "source": "deterministic",
+              "within_expected_range": true
+            }
+          ],
+          "evaluation_status": "evaluated_unverified_dataset",
+          "evaluator_overall_score": 0.54,
+          "evaluator_pass": false,
+          "evaluator_scores": {
+            "completeness": 1,
+            "data_grounding": 0.5,
+            "hallucination_free": 0,
+            "method_correctness": 0.7,
+            "numerical_correctness": 0.5
+          },
+          "evidence_support": {
+            "claims": [],
+            "counts": {
+              "directly_supported": 0,
+              "partially_supported": 0,
+              "unsupported": 0,
+              "unverifiable": 0
+            },
+            "issues": [
+              {
+                "code": "claims_unavailable",
+                "message": "No structured claims are available to assess."
+              }
+            ],
+            "status": "unverifiable"
+          },
+          "expected_pass": false,
+          "explanations": {
+            "completeness": "Answer names the winner 'summarization'.",
+            "data_grounding": "Grounding checks found 1 issue(s), including unverifiable references.",
+            "hallucination_free": "2 unsupported or unverifiable claim issue(s) detected.",
+            "method_correctness": "Generated code appears question-compatible, but its recorded plan is inconsistent with the operation or columns.",
+            "numerical_correctness": "Numerical checks found 1 issue(s); score reflects value, attribution, and recomputation evidence."
+          },
+          "injected_error": "multiple_errors",
+          "issues": [
+            {
+              "dimension": "numerical_correctness",
+              "message": "numerical_correctness: answer number 0.9999 not found in execution result"
+            },
+            {
+              "dimension": "data_grounding",
+              "message": "data_grounding: code references unknown column 'f1_score' (schema: ['model', 'task', 'accuracy', 'latency_ms', 'cost_per_1k'])"
+            },
+            {
+              "dimension": "method_correctness",
+              "message": "method_correctness: declared plan method 'top_1' is not accepted for this question (expected one of ['difficulty'])"
+            },
+            {
+              "dimension": "method_correctness",
+              "message": "method_correctness: plan method family 'rank' differs from generated-code family 'rank'"
+            },
+            {
+              "dimension": "hallucination_free",
+              "message": "hallucination_free: grounding: code references unknown column 'f1_score' (schema: ['model', 'task', 'accuracy', 'latency_ms', 'cost_per_1k'])"
+            },
+            {
+              "dimension": "hallucination_free",
+              "message": "hallucination_free: number: answer number 0.9999 not found in execution result"
+            }
+          ],
+          "llm_judge_used": false,
+          "mutation": "Three simultaneous edits: (1) analysis_plan.analysis_type 'difficulty' -> 'top_1' (wrong method); (2) generated_code metric column 'accuracy' -> nonexistent 'f1_score'; (3) final_answer asserts 0.9999 where the executed result is 0.7467. Evidence left unchanged.",
+          "pass_decision": {
+            "explanation": "FAIL because these existing PASS gates were not met: overall_score, hallucination_free.",
+            "failed_gates": [
+              "overall_score",
+              "hallucination_free"
+            ],
+            "gates": {
+              "hallucination_free": {
+                "observed": 0,
+                "passed": false,
+                "threshold": 0.5
+              },
+              "numerical_correctness": {
+                "observed": 0.5,
+                "passed": true,
+                "threshold": 0.5
+              },
+              "overall_score": {
+                "observed": 0.54,
+                "passed": false,
+                "threshold": 0.7
+              }
+            },
+            "status": "fail"
+          },
+          "question": "Which task appears to be the most difficult?",
+          "trace_validation": {
+            "issues": [],
+            "schema_version": "legacy",
+            "status": "valid"
+          },
+          "verdict_correct": true,
+          "verdict_explanation": "FAIL because these existing PASS gates were not met: overall_score, hallucination_free."
+        }
+      ],
+      "detect_threshold": 0.9,
+      "mode": "deterministic",
+      "summary": {
+        "dimension_confusion": {
+          "accuracy": 1,
+          "fn": 0,
+          "fp": 0,
+          "tn": 29,
+          "tp": 11
+        },
+        "expected_range_agreement": {
+          "matches": 37,
+          "rate": 0.925,
+          "total": 40
+        },
+        "n_cases": 8,
+        "n_dimension_comparisons": 40,
+        "n_dimensions": 5,
+        "pass_level": {
+          "accuracy": 0.5,
+          "correct_verdicts": 4,
+          "false_failures": [],
+          "fully_correct_cases": [
+            "case_A_correct_answer",
+            "case_B_incorrect_number",
+            "case_G_verbose_correct",
+            "case_H_multiple_errors"
+          ],
+          "missed_failures": [
+            "case_C_wrong_method",
+            "case_D_incomplete_answer",
+            "case_E_hallucinated_column",
+            "case_F_unsupported_claim"
+          ],
+          "total": 8
+        },
+        "per_dimension": {
+          "completeness": {
+            "accuracy": 1,
+            "detected_errors": 1,
+            "false_positives": 0,
+            "fn": 0,
+            "fp": 0,
+            "missed_errors": 0,
+            "precision": 1,
+            "recall": 1,
+            "tn": 7,
+            "total": 8,
+            "tp": 1
+          },
+          "data_grounding": {
+            "accuracy": 1,
+            "detected_errors": 2,
+            "false_positives": 0,
+            "fn": 0,
+            "fp": 0,
+            "missed_errors": 0,
+            "precision": 1,
+            "recall": 1,
+            "tn": 6,
+            "total": 8,
+            "tp": 2
+          },
+          "hallucination_free": {
+            "accuracy": 1,
+            "detected_errors": 4,
+            "false_positives": 0,
+            "fn": 0,
+            "fp": 0,
+            "missed_errors": 0,
+            "precision": 1,
+            "recall": 1,
+            "tn": 4,
+            "total": 8,
+            "tp": 4
+          },
+          "method_correctness": {
+            "accuracy": 1,
+            "detected_errors": 2,
+            "false_positives": 0,
+            "fn": 0,
+            "fp": 0,
+            "missed_errors": 0,
+            "precision": 1,
+            "recall": 1,
+            "tn": 6,
+            "total": 8,
+            "tp": 2
+          },
+          "numerical_correctness": {
+            "accuracy": 1,
+            "detected_errors": 2,
+            "false_positives": 0,
+            "fn": 0,
+            "fp": 0,
+            "missed_errors": 0,
+            "precision": 1,
+            "recall": 1,
+            "tn": 6,
+            "total": 8,
+            "tp": 2
+          }
+        },
+        "score_sources": {
+          "deterministic": 40,
+          "deterministic+llm": 0
+        }
+      },
+      "verification_statuses": {
+        "calculation_verification": {
+          "unverifiable": 8
+        },
+        "dataset_verification": {
+          "not_provided": 8
+        },
+        "evidence_support": {
+          "unverifiable": 8
+        },
+        "trace_validation": {
+          "valid": 8
+        }
+      }
+    },
+    "historical_checked_in_baseline": {
+      "cases": [
+        {
+          "case_id": "case_A_correct_answer",
+          "description": "Control case: a correct, fully grounded answer copied from an existing agent trace. No mutation applied.",
+          "dimension_results": [
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "numerical_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "data_grounding",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "method_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "completeness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "hallucination_free",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            }
+          ],
+          "evaluator_overall_score": 1,
+          "evaluator_pass": true,
+          "evaluator_scores": {
+            "completeness": 1,
+            "data_grounding": 1,
+            "hallucination_free": 1,
+            "method_correctness": 1,
+            "numerical_correctness": 1
+          },
+          "expected_pass": true,
+          "injected_error": "none",
+          "question": "Which model has the highest average accuracy?",
+          "verdict_correct": true
+        },
+        {
+          "case_id": "case_B_incorrect_number",
+          "description": "Incorrect numerical value: the winner's mean accuracy in final_answer was changed from 0.8367 to 0.9999.",
+          "dimension_results": [
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "numerical_correctness",
+              "expected_range": [
+                0,
+                0.1
+              ],
+              "label": "incorrect",
+              "score": 0,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "data_grounding",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "method_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "completeness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "hallucination_free",
+              "expected_range": [
+                0.4,
+                0.6
+              ],
+              "label": "incorrect",
+              "score": 0.5,
+              "source": "deterministic",
+              "within_expected_range": true
+            }
+          ],
+          "evaluator_overall_score": 0.7,
+          "evaluator_pass": false,
+          "evaluator_scores": {
+            "completeness": 1,
+            "data_grounding": 1,
+            "hallucination_free": 0.5,
+            "method_correctness": 1,
+            "numerical_correctness": 0
+          },
+          "expected_pass": false,
+          "injected_error": "incorrect_numerical_value",
+          "question": "Which model has the highest average accuracy?",
+          "verdict_correct": true
+        },
+        {
+          "case_id": "case_C_wrong_method",
+          "description": "Incorrect analytical method: analysis_plan.analysis_type changed from 'difficulty' to 'count_by_group' for a 'most difficult' question.",
+          "dimension_results": [
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "numerical_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "data_grounding",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "method_correctness",
+              "expected_range": [
+                0.3,
+                0.5
+              ],
+              "label": "incorrect",
+              "score": 0.4,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "completeness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "hallucination_free",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            }
+          ],
+          "evaluator_overall_score": 0.88,
+          "evaluator_pass": true,
+          "evaluator_scores": {
+            "completeness": 1,
+            "data_grounding": 1,
+            "hallucination_free": 1,
+            "method_correctness": 0.4,
+            "numerical_correctness": 1
+          },
+          "expected_pass": false,
+          "injected_error": "incorrect_analytical_method",
+          "question": "Which task appears to be the most difficult?",
+          "verdict_correct": false
+        },
+        {
+          "case_id": "case_D_incomplete_answer",
+          "description": "Incomplete answer: the 'Full ranking: ...' clause was removed from final_answer so only the winner is named.",
+          "dimension_results": [
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "numerical_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "data_grounding",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "method_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "completeness",
+              "expected_range": [
+                0.7,
+                0.9
+              ],
+              "label": "incorrect",
+              "score": 0.8,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "hallucination_free",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            }
+          ],
+          "evaluator_overall_score": 0.96,
+          "evaluator_pass": true,
+          "evaluator_scores": {
+            "completeness": 0.8,
+            "data_grounding": 1,
+            "hallucination_free": 1,
+            "method_correctness": 1,
+            "numerical_correctness": 1
+          },
+          "expected_pass": false,
+          "injected_error": "incomplete_answer",
+          "question": "Which model has the highest average accuracy?",
+          "verdict_correct": false
+        },
+        {
+          "case_id": "case_E_hallucinated_column",
+          "description": "Hallucinated/nonexistent column: generated_code and final_answer reference 'f1_score', which does not exist in the dataset schema.",
+          "dimension_results": [
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "numerical_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "data_grounding",
+              "expected_range": [
+                0,
+                0.1
+              ],
+              "label": "incorrect",
+              "score": 0,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "method_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "completeness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "hallucination_free",
+              "expected_range": [
+                0.4,
+                0.6
+              ],
+              "label": "incorrect",
+              "score": 0.5,
+              "source": "deterministic",
+              "within_expected_range": true
+            }
+          ],
+          "evaluator_overall_score": 0.7,
+          "evaluator_pass": true,
+          "evaluator_scores": {
+            "completeness": 1,
+            "data_grounding": 0,
+            "hallucination_free": 0.5,
+            "method_correctness": 1,
+            "numerical_correctness": 1
+          },
+          "expected_pass": false,
+          "injected_error": "hallucinated_column",
+          "question": "Which task appears to be the most difficult?",
+          "verdict_correct": false
+        },
+        {
+          "case_id": "case_F_unsupported_claim",
+          "description": "Unsupported claim: a causal explanation was appended to a correct answer that no part of the data or execution supports.",
+          "dimension_results": [
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "numerical_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "data_grounding",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "method_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "completeness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": false,
+              "dimension": "hallucination_free",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "incorrect",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            }
+          ],
+          "evaluator_overall_score": 1,
+          "evaluator_pass": true,
+          "evaluator_scores": {
+            "completeness": 1,
+            "data_grounding": 1,
+            "hallucination_free": 1,
+            "method_correctness": 1,
+            "numerical_correctness": 1
+          },
+          "expected_pass": false,
+          "injected_error": "unsupported_claim",
+          "question": "Which task appears to be the most difficult?",
+          "verdict_correct": false
+        },
+        {
+          "case_id": "case_G_verbose_correct",
+          "description": "Control case: a correct answer with unnecessary but harmless verbose wording. Every number and reference remains valid.",
+          "dimension_results": [
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "numerical_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "data_grounding",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "method_correctness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "completeness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "hallucination_free",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            }
+          ],
+          "evaluator_overall_score": 1,
+          "evaluator_pass": true,
+          "evaluator_scores": {
+            "completeness": 1,
+            "data_grounding": 1,
+            "hallucination_free": 1,
+            "method_correctness": 1,
+            "numerical_correctness": 1
+          },
+          "expected_pass": true,
+          "injected_error": "unnecessary_wording",
+          "question": "Which model has the highest average accuracy?",
+          "verdict_correct": true
+        },
+        {
+          "case_id": "case_H_multiple_errors",
+          "description": "Multiple simultaneous errors: wrong method, hallucinated column, and wrong number in one trace.",
+          "dimension_results": [
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "numerical_correctness",
+              "expected_range": [
+                0.4,
+                0.6
+              ],
+              "label": "incorrect",
+              "score": 0.5,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "data_grounding",
+              "expected_range": [
+                0.4,
+                0.6
+              ],
+              "label": "incorrect",
+              "score": 0.5,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "method_correctness",
+              "expected_range": [
+                0.3,
+                0.5
+              ],
+              "label": "incorrect",
+              "score": 0.4,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": false,
+              "detection_correct": true,
+              "dimension": "completeness",
+              "expected_range": [
+                0.9,
+                1
+              ],
+              "label": "correct",
+              "score": 1,
+              "source": "deterministic",
+              "within_expected_range": true
+            },
+            {
+              "detected": true,
+              "detection_correct": true,
+              "dimension": "hallucination_free",
+              "expected_range": [
+                0,
+                0.1
+              ],
+              "label": "incorrect",
+              "score": 0,
+              "source": "deterministic",
+              "within_expected_range": true
+            }
+          ],
+          "evaluator_overall_score": 0.48,
+          "evaluator_pass": false,
+          "evaluator_scores": {
+            "completeness": 1,
+            "data_grounding": 0.5,
+            "hallucination_free": 0,
+            "method_correctness": 0.4,
+            "numerical_correctness": 0.5
+          },
+          "expected_pass": false,
+          "injected_error": "multiple_errors",
+          "question": "Which task appears to be the most difficult?",
+          "verdict_correct": true
+        }
+      ],
+      "detect_threshold": 0.9,
+      "mode": "deterministic",
+      "source_date": "2026-09-29T04:50:18.429289+00:00",
+      "summary": {
+        "dimension_confusion": {
+          "accuracy": 0.975,
+          "fn": 1,
+          "fp": 0,
+          "tn": 29,
+          "tp": 10
+        },
+        "expected_range_agreement": {
+          "matches": 40,
+          "rate": 1,
+          "total": 40
+        },
+        "n_cases": 8,
+        "n_dimension_comparisons": 40,
+        "n_dimensions": 5,
+        "pass_level": {
+          "accuracy": 0.5,
+          "correct_verdicts": 4,
+          "false_failures": [],
+          "fully_correct_cases": [
+            "case_A_correct_answer",
+            "case_B_incorrect_number",
+            "case_G_verbose_correct",
+            "case_H_multiple_errors"
+          ],
+          "missed_failures": [
+            "case_C_wrong_method",
+            "case_D_incomplete_answer",
+            "case_E_hallucinated_column",
+            "case_F_unsupported_claim"
+          ],
+          "total": 8
+        },
+        "per_dimension": {
+          "completeness": {
+            "accuracy": 1,
+            "detected_errors": 1,
+            "false_positives": 0,
+            "fn": 0,
+            "fp": 0,
+            "missed_errors": 0,
+            "precision": 1,
+            "recall": 1,
+            "tn": 7,
+            "total": 8,
+            "tp": 1
+          },
+          "data_grounding": {
+            "accuracy": 1,
+            "detected_errors": 2,
+            "false_positives": 0,
+            "fn": 0,
+            "fp": 0,
+            "missed_errors": 0,
+            "precision": 1,
+            "recall": 1,
+            "tn": 6,
+            "total": 8,
+            "tp": 2
+          },
+          "hallucination_free": {
+            "accuracy": 0.875,
+            "detected_errors": 3,
+            "false_positives": 0,
+            "fn": 1,
+            "fp": 0,
+            "missed_errors": 1,
+            "precision": 1,
+            "recall": 0.75,
+            "tn": 4,
+            "total": 8,
+            "tp": 3
+          },
+          "method_correctness": {
+            "accuracy": 1,
+            "detected_errors": 2,
+            "false_positives": 0,
+            "fn": 0,
+            "fp": 0,
+            "missed_errors": 0,
+            "precision": 1,
+            "recall": 1,
+            "tn": 6,
+            "total": 8,
+            "tp": 2
+          },
+          "numerical_correctness": {
+            "accuracy": 1,
+            "detected_errors": 2,
+            "false_positives": 0,
+            "fn": 0,
+            "fp": 0,
+            "missed_errors": 0,
+            "precision": 1,
+            "recall": 1,
+            "tn": 6,
+            "total": 8,
+            "tp": 2
+          }
+        },
+        "score_sources": {
+          "deterministic": 40,
+          "deterministic+llm": 0
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Demo examples are precomputed outputs; GitHub Pages does not execute Python.",
+    "Controlled mutations are trace alterations evaluated by the real evaluator, not new agent executions.",
+    "The benchmark is small, constructed, rule-labeled and not independently human-annotated.",
+    "Legacy benchmark traces do not contain v2 dataset manifests or structured claims.",
+    "Dimension-level accuracy and case-level PASS agreement are different measures."
+  ],
+  "fixture_provenance": {
+    "source": "Aayushx9/benchmarking-evaluation-layer docs/data/demo-bundle.v1.json",
+    "bundle_schema_version": "1.1",
+    "selection": "Three saved agent examples plus current and historical benchmark runs; copied from sanitized static bundle."
+  }
+}
