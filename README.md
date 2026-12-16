@@ -20,6 +20,19 @@ The demo creates six original synthetic cases across three domain tags, an offli
 
 Expected smoke results: numerical checker 6/6 matches, always-pass negative control 3/6 matches and three false acceptances. These are engineering sanity checks, **not human-validated accuracy**.
 
+## Improve an agent's Markdown instructions
+
+Run a [complete skill experiment](docs/skill-loop.md) from a source checkout with the kit installed.
+
+```bash
+python examples/skill-loop/demo.py artifacts/skill-demo
+```
+
+The demo audits a judge, runs a small job-counting agent, proposes one change to a copy of
+`SKILL.md`, then checks for regressions on separate cases. Inspect `run/change.diff` and
+`run/report.md` in the demo directory before using `agent-eval improve apply`. The demo uses
+synthetic examples and a deterministic policy search. No credentials or API calls are needed.
+
 ## Plug in an agent
 
 Export one JSON object per line:
@@ -54,7 +67,7 @@ pip install -e ".[openai,langfuse]"
 agent-eval run cases.jsonl rubric.json judge.json luna-v1 --plugin openai --model gpt-6-luna --langfuse
 ```
 
-One request per selected case × criterion; no retries, 1,000 output-token cap per request. This is **not a dollar budget cap**. Inspect dataset size before paid runs. No agent is executed by the evaluator; bring its captured artifacts.
+One request per selected case × criterion; no retries, 1,000 output-token cap per request. This is **not a dollar budget cap**. Inspect dataset size before paid runs. The `run` command grades captured artifacts. The separate `improve run` command executes a configured agent.
 
 ### Embedded Python
 

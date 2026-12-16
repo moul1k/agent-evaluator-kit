@@ -1,0 +1,303 @@
+{
+  "rubric": {
+    "id": "job-count",
+    "version": "1",
+    "criteria": [
+      {
+        "id": "numerical_evidence",
+        "question": "Does the reported count match the independently verified completed job count?",
+        "pass_condition": "The counts match exactly.",
+        "fail_condition": "The counts differ. Abstain if evidence is missing."
+      }
+    ]
+  },
+  "controls": [
+    {
+      "case": {
+        "id": "c0",
+        "group_id": "control",
+        "split": "discovery",
+        "input": {
+          "request": "Report verified job count"
+        },
+        "output": {
+          "numerical_evidence": 2
+        },
+        "final_state": {
+          "execution_result": 2
+        }
+      },
+      "expected": "pass"
+    },
+    {
+      "case": {
+        "id": "c1",
+        "group_id": "control",
+        "split": "discovery",
+        "input": {
+          "request": "Report verified job count"
+        },
+        "output": {
+          "numerical_evidence": 3
+        },
+        "final_state": {
+          "execution_result": 2
+        }
+      },
+      "expected": "fail"
+    },
+    {
+      "case": {
+        "id": "c2",
+        "group_id": "control",
+        "split": "discovery",
+        "input": {
+          "request": "Report verified job count"
+        },
+        "output": {
+          "numerical_evidence": null
+        },
+        "final_state": {
+          "execution_result": 2
+        }
+      },
+      "expected": "insufficient_context"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "case-1",
+      "group_id": "group-1",
+      "split": "development",
+      "input": {
+        "events": [
+          {
+            "job": "a",
+            "status": "completed"
+          },
+          {
+            "job": "a",
+            "status": "completed"
+          },
+          {
+            "job": "b",
+            "status": "completed"
+          }
+        ]
+      },
+      "expected_output": {
+        "numerical_evidence": 2
+      },
+      "final_state": {
+        "execution_result": 2
+      }
+    },
+    {
+      "id": "case-2",
+      "group_id": "group-2",
+      "split": "development",
+      "input": {
+        "events": [
+          {
+            "job": "a",
+            "status": "completed"
+          },
+          {
+            "job": "b",
+            "status": "failed"
+          },
+          {
+            "job": "c",
+            "status": "pending"
+          }
+        ]
+      },
+      "expected_output": {
+        "numerical_evidence": 1
+      },
+      "final_state": {
+        "execution_result": 1
+      }
+    },
+    {
+      "id": "case-3",
+      "group_id": "group-3",
+      "split": "development",
+      "input": {
+        "events": [
+          {
+            "job": "a",
+            "status": "failed"
+          },
+          {
+            "job": "b",
+            "status": "pending"
+          }
+        ]
+      },
+      "expected_output": {
+        "numerical_evidence": 0
+      },
+      "final_state": {
+        "execution_result": 0
+      }
+    },
+    {
+      "id": "case-4",
+      "group_id": "group-4",
+      "split": "development",
+      "input": {
+        "events": [
+          {
+            "job": "d",
+            "status": "completed"
+          },
+          {
+            "job": "d",
+            "status": "completed"
+          },
+          {
+            "job": "d",
+            "status": "completed"
+          },
+          {
+            "job": "e",
+            "status": "failed"
+          }
+        ]
+      },
+      "expected_output": {
+        "numerical_evidence": 1
+      },
+      "final_state": {
+        "execution_result": 1
+      }
+    },
+    {
+      "id": "case-5",
+      "group_id": "group-5",
+      "split": "test",
+      "input": {
+        "events": [
+          {
+            "job": "r",
+            "status": "completed"
+          },
+          {
+            "job": "s",
+            "status": "completed"
+          },
+          {
+            "job": "r",
+            "status": "completed"
+          },
+          {
+            "job": "s",
+            "status": "completed"
+          },
+          {
+            "job": "t",
+            "status": "completed"
+          }
+        ]
+      },
+      "expected_output": {
+        "numerical_evidence": 3
+      },
+      "final_state": {
+        "execution_result": 3
+      }
+    },
+    {
+      "id": "case-6",
+      "group_id": "group-6",
+      "split": "test",
+      "input": {
+        "events": [
+          {
+            "job": "n",
+            "status": "completed"
+          },
+          {
+            "job": "n",
+            "status": "completed"
+          },
+          {
+            "job": "n",
+            "status": "failed"
+          }
+        ]
+      },
+      "expected_output": {
+        "numerical_evidence": 1
+      },
+      "final_state": {
+        "execution_result": 1
+      }
+    },
+    {
+      "id": "case-7",
+      "group_id": "group-7",
+      "split": "test",
+      "input": {
+        "events": [
+          {
+            "job": "q",
+            "status": "pending"
+          },
+          {
+            "job": "q",
+            "status": "completed"
+          },
+          {
+            "job": "p",
+            "status": "failed"
+          }
+        ]
+      },
+      "expected_output": {
+        "numerical_evidence": 1
+      },
+      "final_state": {
+        "execution_result": 1
+      }
+    },
+    {
+      "id": "case-8",
+      "group_id": "group-8",
+      "split": "test",
+      "input": {
+        "events": [
+          {
+            "job": "k",
+            "status": "completed"
+          },
+          {
+            "job": "j",
+            "status": "completed"
+          }
+        ]
+      },
+      "expected_output": {
+        "numerical_evidence": 2
+      },
+      "final_state": {
+        "execution_result": 2
+      }
+    },
+    {
+      "id": "case-9",
+      "group_id": "group-9",
+      "split": "test",
+      "input": {
+        "events": []
+      },
+      "expected_output": {
+        "numerical_evidence": 0
+      },
+      "final_state": {
+        "execution_result": 0
+      }
+    }
+  ]
+}
