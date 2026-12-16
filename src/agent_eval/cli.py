@@ -20,6 +20,7 @@ from .review import export_review
 from .runner import run as execute
 from .scheduling import ScheduleConstraintEvaluator
 from .schemas import EvalCase
+from .skill_cli import app as skill_app
 from .stability import analyze_repeats
 from .study_cli import app as study_app
 from .tracing import LangfuseTracer
@@ -27,6 +28,7 @@ from .tracing import LangfuseTracer
 app = typer.Typer(no_args_is_help=True)
 app.add_typer(study_app, name="study")
 app.add_typer(challenge_app, name="challenge")
+app.add_typer(skill_app, name="improve")
 
 
 @app.command()
